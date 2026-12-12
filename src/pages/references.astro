@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { references } from '../../content/references';
+import { copy } from '../../content/site';
+import { r, url } from '../lib/text';
+const refs = [...references].sort((a, b) => a.n - b.n);
+const p = copy.referencesPage;
+---
+<Base title={p.title} description={p.lead}>
+  <section class="sec sec--refs" aria-labelledby="refs-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><a href={url('/')}>← Back to the main page</a></p>
+        <h1 id="refs-h">{p.title}</h1>
+        <p class="lead">{p.lead}</p>
+      </header>
+      <ol class="refs">
+        {
+          refs.map((ref) => (
+            <li id={`ref-${ref.n}`} value={ref.n}>
+              <span class="ref-n mono">[{ref.n}]</span>
+              <div>
+                <p set:html={r(ref.text)} />
+                {ref.url && (
+                  <p class="ref-url">
+                    <a href={ref.url} rel="noopener">{ref.url}</a>
+                  </p>
+                )}
+                {ref.verify && <p set:html={r(`[VERIFY: ${ref.verify}]`)} />}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>

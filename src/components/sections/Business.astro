@@ -1,0 +1,58 @@
+---
+import SectionHead from '../SectionHead.astro';
+import { copy } from '../../../content/site';
+import { r } from '../../lib/text';
+const b = copy.business;
+---
+<section id="business" class="sec" aria-labelledby="business-h">
+  <div class="wrap">
+    <SectionHead id="business" num="09" kicker={b.kicker} title={b.title} />
+    <p class="lead-p" set:html={r(b.model)} />
+
+    <div class="biz-grid">
+      <div>
+        <h3 class="sub">{b.costTitle}</h3>
+        <dl class="ledger">
+          {
+            b.costs.map((x) => (
+              <div>
+                <dt set:html={r(x.k)} />
+                <dd set:html={r(x.v)} />
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div>
+        <h3 class="sub">{b.fundingTitle}</h3>
+        <dl class="ledger">
+          {
+            b.funding.map((x) => (
+              <div>
+                <dt set:html={r(x.k)} />
+                <dd set:html={r(x.v)} />
+              </div>
+            ))
+          }
+          <div class="ledger-total">
+            <dt set:html={r(b.fundingTotal.k)} />
+            <dd set:html={r(b.fundingTotal.v)} />
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <h3 class="sub">{b.gtmTitle}</h3>
+    <ol class="steps">
+      {
+        b.gtm.map((s, i) => (
+          <li>
+            <span class="step-n mono">Step {i + 1}</span>
+            <h4>{s.step}</h4>
+            <p set:html={r(s.text)} />
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+---
+import SectionHead from '../SectionHead.astro';
+import MediaSlot from '../MediaSlot.astro';
+import { copy } from '../../../content/site';
+import { r } from '../../lib/text';
+const h = copy.how;
+---
+<section id="how" class="sec" aria-labelledby="how-h">
+  <div class="wrap">
+    <SectionHead id="how" num="03" kicker={h.kicker} title={h.title} />
+    <p class="simple" set:html={r(h.simple)} />
+
+    <div class="modes">
+      {
+        h.modes.map((m, i) => (
+          <article class="mode" aria-labelledby={`mode-${m.id}`}>
+            <p class="mode-n mono">Mode {String.fromCharCode(65 + i)}</p>
+            <h3 id={`mode-${m.id}`}>{m.name}</h3>
+            <p class="mode-meta mono">{m.meta}</p>
+            <p set:html={r(m.text)} />
+            <MediaSlot id={m.media} sizes="(min-width: 960px) 45vw, 100vw" />
+          </article>
+        ))
+      }
+    </div>
+
+    <MediaSlot id="diagram-current-paths" fit="contain" class="diagram" />
+
+    <div class="model-note">
+      <h3>{h.model.title}</h3>
+      <p set:html={r(h.model.text)} />
+    </div>
+
+    <h3 class="sub">{h.sensorsTitle}</h3>
+    <div class="table-wrap">
+      <table class="sensors">
+        <thead>
+          <tr>{h.sensorColumns.map((c) => <th scope="col">{c}</th>)}</tr>
+        </thead>
+        <tbody>
+          {
+            h.sensors.map((row) => (
+              <tr>
+                <th scope="row" set:html={r(row[0])} />
+                {row.slice(1).map((c, i) => (
+                  <td data-label={h.sensorColumns[i + 1]} set:html={r(c)} />
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">{h.ipTitle}</h3>
+    <dl class="kv">
+      {
+        h.ip.map((x) => (
+          <div>
+            <dt>{x.label}</dt>
+            <dd set:html={r(x.text)} />
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

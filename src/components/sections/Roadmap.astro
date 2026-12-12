@@ -1,0 +1,26 @@
+---
+import SectionHead from '../SectionHead.astro';
+import { copy } from '../../../content/site';
+import { roadmap } from '../../../content/roadmap';
+import { r } from '../../lib/text';
+const label = { done: 'Done', now: 'In progress', next: 'Next' } as const;
+---
+<section id="roadmap" class="sec" aria-labelledby="roadmap-h">
+  <div class="wrap">
+    <SectionHead id="roadmap" num="11" kicker={copy.roadmap.kicker} title={copy.roadmap.title} />
+    <ol class="timeline">
+      {
+        roadmap.map((m) => (
+          <li class={`ms ms--${m.status}`}>
+            <span class="ms-date mono" set:html={r(m.date)} />
+            <span class="ms-status mono">{label[m.status]}</span>
+            <div class="ms-body">
+              <h3 set:html={r(m.title)} />
+              <p set:html={r(m.detail)} />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

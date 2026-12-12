@@ -1,0 +1,89 @@
+---
+/**
+ * One reusable media slot. Looks up `id` in content/media.ts; any prop given
+ * here overrides the manifest. Empty src → Placeholder. Set src → optimized
+ * media (AVIF/WebP srcset, lazy, object-fit) with the caption underneath.
+ */
+import { Picture } from 'astro:assets';
+import Placeholder from './Placeholder.astro';
+import type { MediaKind } from '../../content/media';
+import { getMedia, resolveImage, publicHref, parseAspect } from '../lib/media';
+import { r } from '../lib/text';
+
+interface Props {
+  id: string;
+  kind?: MediaKind;
+  aspect?: string;
+  label?: string;
+  shotNote?: string;
+  alt?: string;
+  caption?: string;
+  src?: string;
+  /** CSS sizes for the srcset, e.g. "(min-width: 900px) 50vw, 100vw" */
+  sizes?: string;
+  /** Above the fold: load eagerly with high priority */
+  eager?: boolean;
+  /** cover (crop to fill) or contain (show all, e.g. drawings) */
+  fit?: 'cover' | 'contain';
+  /** Wrap in a link that opens the full-size file */
+  zoom?: boolean;
+  showCaption?: boolean;
+  class?: string;
+}
+
+const p = Astro.props;
+const base = getMedia(p.id);
+const m = {
+  ...base,
+  ...Object.fromEntries(Object.entries(p).filter(([k, v]) => v !== undefined && k in base)),
+};
+const aspect = parseAspect(m.aspect);
+const fit = p.fit ?? 'cover';
+const sizes = p.sizes ?? '(min-width: 1200px) 1100px, 100vw';
+const showCaption = p.showCaption ?? true;
+
+const img = m.kind === 'image' || m.kind === 'chart' ? resolveImage(m.src) : null;
+const widths = img ? [480, 800, 1200, 1600, 2400].filter((w) => w < img.width).concat(img.width) : [];
+const poster = m.poster ? resolveImage(m.poster) : null;
+const fullHref = m.href ? publicHref(m.href) : img ? img.src : m.src ? publicHref(m.src) : '';
+
+if (m.src && !m.alt && m.kind !== 'embed') {
+  console.warn(`[media] "${m.id}" has a src but no alt text (content/media.ts).`);
+}
+const style = `aspect-ratio:${aspect[0]}/${aspect[1]}`;
+---
+<figure class:list={['slot', `slot--${fit}`, p.class]} data-slot={m.id}>
+  {
+    !m.src ? (
+      <Placeholder id={m.id} label={m.label} aspect={aspect} width={m.width} note={m.shotNote} kind={m.kind} />
+    ) : m.kind === 'video' ? (
+      <div class="slot-frame" style={style}>
+        <video data-loop muted loop playsinline preload="metadata" poster={poster?.src} aria-label={m.alt} width={aspect[0] * 100} height={aspect[1] * 100}>
+          <source src={publicHref(m.src)} type="video/mp4" />
+        </video>
+      </div>
+    ) : m.kind === 'embed' ? (
+      <div class="slot-frame" style={style}>
+        <iframe src={m.src} title={m.alt || m.label} loading="lazy" allowfullscreen />
+      </div>
+    ) : (
+      <div class="slot-frame" style={style}>
+        {p.zoom ? (
+          <a class="slot-zoom" href={fullHref} data-lightbox data-caption={m.caption} target="_blank" rel="noopener">
+            {img ? (
+              <Picture src={img} alt={m.alt} widths={widths} sizes={sizes} formats={['avif', 'webp']} loading={p.eager ? 'eager' : 'lazy'} fetchpriority={p.eager ? 'high' : undefined} />
+            ) : (
+              <img src={publicHref(m.src)} alt={m.alt} loading="lazy" decoding="async" />
+            )}
+            <span class="slot-zoom-hint" aria-hidden="true">Open full size ↗</span>
+          </a>
+        ) : img ? (
+          <Picture src={img} alt={m.alt} widths={widths} sizes={sizes} formats={['avif', 'webp']} loading={p.eager ? 'eager' : 'lazy'} fetchpriority={p.eager ? 'high' : undefined} />
+        ) : (
+          <img src={publicHref(m.src)} alt={m.alt} loading={p.eager ? 'eager' : 'lazy'} decoding="async" />
+        )}
+      </div>
+    )
+  }
+  {showCaption && m.caption && <figcaption set:html={r(m.caption)} />}
+</figure>

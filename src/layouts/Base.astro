@@ -1,0 +1,166 @@
+---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import plexSans400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import plexSans600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
+import '../styles/global.css';
+import '../styles/print.css';
+import { site } from '../../site.config';
+import { copy } from '../../content/site';
+import { r, plain, url } from '../lib/text';
+import { resolveBrand } from '../lib/media';
+import { parseVideo } from '../lib/video';
+
+interface Props {
+  title?: string;
+  description?: string;
+  home?: boolean;
+}
+const { title, description, home = false } = Astro.props;
+
+const product = plain(site.productName);
+const team = plain(site.teamName);
+const pageTitle = title ? `${title} · ${product}` : `${product}: ${plain(site.tagline)}`;
+const desc = description ?? plain(copy.hero.explain[0]);
+const siteUrl = (Astro.site?.toString() ?? site.siteUrl).replace(/\/$/, '');
+const abs = (p: string) => siteUrl + url(p);
+const logo = resolveBrand(site.logo);
+const video = parseVideo(site.videoUrl, site.captionLanguage);
+const c = site.colors;
+const themeVars = `--paper:${c.paper};--paper-deep:${c.paperDeep};--ink:${c.ink};--ink-muted:${c.inkMuted};--rule:${c.rule};--accent:${c.accent};--accent-soft:${c.accentSoft};--ph:${c.placeholder};--sans:${site.fonts.sans};--mono:${site.fonts.mono};`;
+const updated = new Date(`${site.lastUpdated}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const navHref = (id: string) => (home ? `#${id}` : `${url('/')}#${id}`);
+---
+<!doctype html>
+<html lang="en" style={themeVars}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content={c.paper} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={plexSans400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexSans600} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:image" content={abs('og.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {video && <link rel="preconnect" href={video.provider === 'youtube' ? 'https://i.ytimg.com' : 'https://player.vimeo.com'} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap site-head-in">
+        <a class="brand" href={url('/')} aria-label={`${product} home`}>
+          {
+            logo ? (
+              <img src={logo.src} alt="" width={logo.width} height={logo.height} class="brand-logo" />
+            ) : (
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22"><rect width="24" height="24" rx="5" fill="currentColor" /><path d="M3 15h4l2-6 3 9 2.5-7 1.5 4H21" fill="none" stroke="var(--paper)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" /></svg>
+              </span>
+            )
+          }
+          <span class="brand-name" set:html={r(site.productName)} />
+        </a>
+        <nav class="site-nav" aria-label="Sections">
+          <ul>
+            {copy.nav.map((n) => (
+              <li><a href={navHref(n.id)} data-nav={n.id}>{n.label}</a></li>
+            ))}
+            <li><a href={url('references/')}>References</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap foot-in">
+        <p class="foot-line"><span set:html={r(site.teamName)} /> · {site.competition} · {site.category}</p>
+        <ul class="foot-links">
+          <li><a href={navHref('video')}>Innovation Video</a></li>
+          <li><a href={url('references/')}>References</a></li>
+          <li><a href={navHref('team')}>Contact</a></li>
+        </ul>
+        <p class="foot-meta mono">Last updated <time datetime={site.lastUpdated}>{updated}</time></p>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" aria-label="Full-size image">
+      <form method="dialog"><button class="lightbox-close" aria-label="Close">Close ✕</button></form>
+      <img alt="" />
+      <p class="lightbox-cap"></p>
+    </dialog>
+
+    <script>
+      // 1. Video facade: load the player only after a click.
+      document.querySelectorAll<HTMLElement>('.video-facade').forEach((el) => {
+        el.querySelector('a')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          const f = document.createElement('iframe');
+          f.src = el.dataset.embed!;
+          f.title = el.dataset.title || 'Video';
+          f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+          f.allowFullscreen = true;
+          el.replaceChildren(f);
+          f.focus();
+        });
+      });
+
+      // 2. Silent loops: play only while visible, never under reduced motion.
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const loops = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
+      if (still) loops.forEach((v) => (v.controls = true));
+      else if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target as HTMLVideoElement; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }));
+        loops.forEach((v) => io.observe(v));
+      }
+
+      // 3. Active section in the nav.
+      const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')].map((a) => [a.dataset.nav, a]));
+      if (links.size && 'IntersectionObserver' in window) {
+        const spy = new IntersectionObserver(
+          (es) => es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            links.forEach((a) => a.removeAttribute('aria-current'));
+            const a = links.get(e.target.id);
+            if (a) {
+              a.setAttribute('aria-current', 'true');
+              const ul = a.closest('ul');
+              if (ul && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.offsetLeft - 24 });
+            }
+          }),
+          { rootMargin: '-45% 0px -50% 0px' },
+        );
+        links.forEach((_, id) => { const s = id && document.getElementById(id); if (s) spy.observe(s); });
+      }
+
+      // 4. Drawings open in a lightbox (plain link without JS).
+      const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+      if (dlg && typeof dlg.showModal === 'function') {
+        document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]').forEach((a) => {
+          if (/\.pdf($|\?)/i.test(a.href)) return; // PDFs open in a new tab
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            dlg.querySelector('img')!.src = a.href;
+            dlg.querySelector('img')!.alt = a.querySelector('img')?.alt ?? '';
+            dlg.querySelector('.lightbox-cap')!.textContent = a.dataset.caption ?? '';
+            dlg.showModal();
+          });
+        });
+        dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      }
+    </script>
+  </body>
+</html>

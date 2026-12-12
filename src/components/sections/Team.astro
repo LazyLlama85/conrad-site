@@ -1,0 +1,56 @@
+---
+import SectionHead from '../SectionHead.astro';
+import MediaSlot from '../MediaSlot.astro';
+import { copy } from '../../../content/site';
+import { members, coach } from '../../../content/team';
+import { site } from '../../../site.config';
+import { r, hasPlaceholder } from '../../lib/text';
+const t = copy.team;
+const emailReady = !hasPlaceholder(site.contactEmail) && site.contactEmail.includes('@');
+---
+<section id="team" class="sec" aria-labelledby="team-h">
+  <div class="wrap">
+    <SectionHead id="team" num="10" kicker={t.kicker} title={t.title} />
+    <div class="split split--team">
+      <div class="team-story">
+        {t.story.map((s) => <p set:html={r(s)} />)}
+      </div>
+      <MediaSlot id="team-photo" sizes="(min-width: 960px) 55vw, 100vw" />
+    </div>
+
+    <dl class="mvv">
+      {
+        t.mvv.map((x) => (
+          <div>
+            <dt class="mono">{x.k}</dt>
+            <dd set:html={r(x.v)} />
+          </div>
+        ))
+      }
+    </dl>
+
+    <ul class="people">
+      {
+        members.map((m) => (
+          <li class="person">
+            <MediaSlot id={m.photo} sizes="(min-width: 960px) 20vw, 45vw" showCaption={false} />
+            <h3 set:html={r(m.firstName)} />
+            <p class="person-role mono" set:html={r(m.role)} />
+            <p class="person-built" set:html={r(m.built)} />
+          </li>
+        ))
+      }
+      <li class="person person--coach">
+        <MediaSlot id={coach.photo} sizes="(min-width: 960px) 20vw, 45vw" showCaption={false} />
+        <h3 set:html={r(coach.name)} />
+        <p class="person-role mono">{coach.role}</p>
+        <p class="person-built" set:html={r(coach.note)} />
+      </li>
+    </ul>
+
+    <p class="contact">
+      <span class="mono">{t.contactLabel}</span>
+      {emailReady ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> : <span set:html={r(site.contactEmail)} />}
+    </p>
+  </div>
+</section>

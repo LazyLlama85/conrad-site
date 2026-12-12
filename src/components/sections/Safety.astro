@@ -1,0 +1,25 @@
+---
+import SectionHead from '../SectionHead.astro';
+import MediaSlot from '../MediaSlot.astro';
+import { copy } from '../../../content/site';
+import { r } from '../../lib/text';
+const s = copy.safety;
+---
+<section id="safety" class="sec" aria-labelledby="safety-h">
+  <div class="wrap">
+    <SectionHead id="safety" num="06" kicker={s.kicker} title={s.title} lead={s.lead} />
+    <div class="split split--safety">
+      <dl class="rules">
+        {
+          s.rules.map((x) => (
+            <div>
+              <dt class="mono">{x.k}</dt>
+              <dd set:html={r(x.v)} />
+            </div>
+          ))
+        }
+      </dl>
+      <MediaSlot id="safety-setup" sizes="(min-width: 960px) 40vw, 100vw" />
+    </div>
+  </div>
+</section>

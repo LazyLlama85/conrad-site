@@ -1,0 +1,52 @@
+---
+/**
+ * Innovation Video. Reads site.videoUrl. Lazy facade: a poster + play button;
+ * the YouTube (nocookie) / Vimeo iframe only loads after a click, captions on.
+ * No link yet → placeholder.
+ */
+import { Picture } from 'astro:assets';
+import Placeholder from './Placeholder.astro';
+import { site } from '../../site.config';
+import { parseVideo } from '../lib/video';
+import { getMedia, resolveImage } from '../lib/media';
+
+const v = parseVideo(site.videoUrl, site.captionLanguage);
+const posterEntry = getMedia('video-poster');
+const poster = resolveImage(posterEntry.src);
+---
+{
+  !v ? (
+    <figure class="slot video-slot">
+      <Placeholder
+        id="innovation-video"
+        kind="embed"
+        label="Innovation Video (3-5 min)"
+        aspect={[16, 9]}
+        width={1920}
+        note="Paste the YouTube or Vimeo link (unlisted is fine) into videoUrl in site.config.ts. Upload captions (.srt) to YouTube/Vimeo; the player opens with captions on."
+      />
+    </figure>
+  ) : (
+    <figure class="slot video-slot">
+      <div class="video-facade" data-embed={v.embed} data-title={site.videoTitle}>
+        <a class="video-poster" href={v.watch} target="_blank" rel="noopener">
+          {poster ? (
+            <Picture src={poster} alt="" widths={[640, 1280, 1920].filter((w) => w <= poster.width)} sizes="(min-width: 1200px) 1100px, 100vw" formats={['avif', 'webp']} loading="lazy" />
+          ) : v.thumb ? (
+            <img src={v.thumb} alt="" loading="lazy" decoding="async" width="480" height="360" />
+          ) : null}
+          <span class="video-play">
+            <span class="video-play-btn" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+            </span>
+            <span class="video-play-label">Play: {site.videoTitle} <span class="mono">(captions on)</span></span>
+          </span>
+        </a>
+      </div>
+      <figcaption>
+        Opens the {v.provider === 'youtube' ? 'YouTube' : 'Vimeo'} player here. No cookies until you press play. <a href={v.watch} target="_blank" rel="noopener">Watch on {v.provider === 'youtube' ? 'YouTube' : 'Vimeo'}</a>.
+        <span class="print-only">Video: {v.watch}</span>
+      </figcaption>
+    </figure>
+  )
+}

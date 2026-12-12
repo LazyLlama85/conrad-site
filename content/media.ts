@@ -1,0 +1,320 @@
+/**
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  MEDIA MANIFEST: every photo, render, drawing, video and chart slot.
+ *
+ *  To fill a slot:
+ *    1. Put the file in  src/assets/media/   (photos, renders, drawings: jpg/png/webp)
+ *       or in            public/media/       (MP4 loops, PDFs)
+ *    2. Write its file name in `src` below, e.g. src: 'hero-prototype.jpg'
+ *       (MP4/PDF: src: '/media/hero-loop.mp4')
+ *    3. Check `alt` describes what is IN the picture (for screen readers).
+ *
+ *  Empty src = a dashed placeholder that shows the id, size and shot note.
+ *  Run `npm run docs` to regenerate MEDIA_SHOTLIST.md from this file.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+export type MediaKind = 'image' | 'video' | 'embed' | 'chart';
+
+export interface MediaEntry {
+  id: string;
+  kind: MediaKind;
+  /** width/height, e.g. '16/9', '4/3', '1/1', '420/297' (A3 landscape) */
+  aspect: string;
+  /** Short name shown in the placeholder */
+  label: string;
+  /** Where it appears on the site (for the shot list) */
+  where: string;
+  /** Recommended pixel width of the file you export. Height follows the aspect. */
+  width: number;
+  /** What to photograph / export. Specific: subject, angle, light, background. */
+  shotNote: string;
+  /** Screen-reader description of what is in the picture. Required once src is set. */
+  alt: string;
+  /** Caption under the media. States the benefit, not just the subject. */
+  caption: string;
+  /** File name in src/assets/media/, or a /media/… path in public/, or a URL. Empty = placeholder. */
+  src: string;
+  /** Optional: a different file to open when clicked (e.g. a full-size PDF drawing). */
+  href?: string;
+  /** Optional: poster image (file in src/assets/media/) for a video loop. */
+  poster?: string;
+}
+
+export const media: MediaEntry[] = [
+  // ── Hero ──────────────────────────────────────────────────────────────────
+  {
+    id: 'hero-prototype',
+    kind: 'image',
+    aspect: '4/3',
+    label: 'Hero: the real prototype',
+    where: 'Hero (top of page)',
+    width: 2400,
+    shotNote:
+      'Breadboard + MAX30001G kit on a dark desk, electrodes and leads visible, natural side light, shot from 45° above. No hands, no faces. Alternative: a 6-10 s silent screen recording of the live BioZ plot (set kind to "video", MP4 under 5 MB).',
+    alt: '',
+    caption: 'Our working bench prototype.',
+    src: '',
+  },
+
+  // ── Video ─────────────────────────────────────────────────────────────────
+  {
+    id: 'video-poster',
+    kind: 'image',
+    aspect: '16/9',
+    label: 'Video poster frame',
+    where: 'Innovation Video (shown before the video plays)',
+    width: 1920,
+    shotNote:
+      'A still frame from the video that shows the hardware, not a title card. Export at 1920×1080 from the edit. Only needed for Vimeo (YouTube supplies its own thumbnail).',
+    alt: '',
+    caption: '',
+    src: '',
+  },
+
+  // ── Problem ───────────────────────────────────────────────────────────────
+  {
+    id: 'story-photo',
+    kind: 'image',
+    aspect: '4/3',
+    label: 'Story photo',
+    where: 'The problem (next to the story)',
+    width: 1600,
+    shotNote:
+      'The setting of the story: a practice field, track or job site in heat. A person from behind or at a distance, or just their gear (bottle, watch, shoes). Get permission; no faces of minors needed.',
+    alt: '',
+    caption: '',
+    src: '',
+  },
+
+  // ── How it works ──────────────────────────────────────────────────────────
+  {
+    id: 'diagram-current-paths',
+    kind: 'image',
+    aspect: '16/9',
+    label: 'Diagram: the two current paths',
+    where: 'How it works',
+    width: 2000,
+    shotNote:
+      'Flat diagram on the paper background (#F6F4EF), ink lines, teal (#0F5F5A) for the current path. Left: Morning Check, current from one hand to the other across the body. Right: All-day tracking, current between the four back electrodes at the wrist. Label sensors in IBM Plex Mono. Export SVG or PNG.',
+    alt: '',
+    caption: 'Two ways to read body water. Hand to hand once a day for a baseline, and wrist only for all-day tracking.',
+    src: '',
+  },
+  {
+    id: 'morning-check',
+    kind: 'image',
+    aspect: '4/3',
+    label: 'Morning Check in use',
+    where: 'How it works, Morning Check panel',
+    width: 1600,
+    shotNote:
+      'Close-up: index finger and thumb of the right hand touching the two finger electrodes on the watch (or the prototype electrodes) worn on the left wrist. Plain background, daylight.',
+    alt: '',
+    caption: '',
+    src: '',
+  },
+  {
+    id: 'all-day',
+    kind: 'image',
+    aspect: '4/3',
+    label: 'All-day tracking in use',
+    where: 'How it works, All-day tracking panel',
+    width: 1600,
+    shotNote:
+      'Wrist with the prototype electrodes (or watch-form prototype) during light activity, e.g. tying a shoe or holding a bottle. Shows that it is worn, not held.',
+    alt: '',
+    caption: '',
+    src: '',
+  },
+
+  // ── The model (CAD + prototype) ───────────────────────────────────────────
+  {
+    id: 'render-exploded',
+    kind: 'image',
+    aspect: '16/9',
+    label: 'Render: labelled exploded watch',
+    where: 'The model (large, first image)',
+    width: 2400,
+    shotNote: 'Our labelled exploded smartwatch render. Export at 2400 px wide on a light background so labels stay readable.',
+    alt: '',
+    caption:
+      'Exploded view with our module labelled. The model runs on the watch\'s own processor, so the module adds only sensors and electrodes, no extra chip.',
+    src: '',
+  },
+  {
+    id: 'render-module',
+    kind: 'image',
+    aspect: '4/3',
+    label: 'Render: module detail',
+    where: 'The model',
+    width: 1600,
+    shotNote: 'Our module detail render, 1600 px wide, light background.',
+    alt: '',
+    caption:
+      'Module detail. The bioimpedance chip and electrodes are the core. Heart-rate, motion and temperature sensors can be shared with the watch, which keeps the added cost low.',
+    src: '',
+  },
+  {
+    id: 'render-cross-section',
+    kind: 'image',
+    aspect: '4/3',
+    label: 'Render: cross-section',
+    where: 'The model',
+    width: 1600,
+    shotNote: 'Our cross-section render, 1600 px wide. Make sure the back electrodes and skin side are visible.',
+    alt: '',
+    caption:
+      'Cross-section. It shows how the back electrodes reach the skin. Steady skin contact matters more than anything else for a clean wrist reading.',
+    src: '',
+  },
+  {
+    id: 'render-back',
+    kind: 'image',
+    aspect: '1/1',
+    label: 'Render: back of the watch',
+    where: 'The model',
+    width: 1400,
+    shotNote: 'Our back-of-watch render, square crop, electrodes centered.',
+    alt: '',
+    caption: 'Back of the watch. Four steel electrodes take wrist readings all day, with no gel stickers.',
+    src: '',
+  },
+  {
+    id: 'render-finger-electrodes',
+    kind: 'image',
+    aspect: '1/1',
+    label: 'Render: finger electrodes on the case',
+    where: 'The model',
+    width: 1400,
+    shotNote: 'Crop from the CAD model showing the two finger electrodes on the watch case, square.',
+    alt: '',
+    caption:
+      'Two finger electrodes on the case. Touch them with the other hand and the current runs hand to hand, so the Morning Check needs no extra device.',
+    src: '',
+  },
+  {
+    id: 'prototype-breadboard',
+    kind: 'image',
+    aspect: '4/3',
+    label: 'Photo: breadboard prototype',
+    where: 'The model, prototype row',
+    width: 1600,
+    shotNote:
+      'Top-down photo of the whole breadboard: MAX30001G kit, ESP32 Feather V2, MAX30102, TMP117, LIS3DH, Grove GSR. Even light, no glare, label tape on each board if you can.',
+    alt: '',
+    caption:
+      'The real thing. MAX30001G bioimpedance kit, ESP32 Feather V2, and the heart-rate, temperature, motion and sweat sensors. Every number on this page came from this setup.',
+    src: '',
+  },
+  {
+    id: 'wiring-diagram',
+    kind: 'image',
+    aspect: '16/9',
+    label: 'Breadboard wiring diagram',
+    where: 'The model, prototype row',
+    width: 2000,
+    shotNote: 'Our breadboard wiring diagram (Fritzing or similar), exported at 2000 px wide on white.',
+    alt: '',
+    caption: 'Wiring diagram for the bench prototype, so anyone can rebuild our test setup.',
+    src: '',
+  },
+  {
+    id: 'drawing-assembly',
+    kind: 'image',
+    aspect: '420/297',
+    label: 'Drawing sheet 1: assembly + BOM',
+    where: 'The model, engineering drawings strip',
+    width: 2400,
+    shotNote: 'A3 sheet 1 (assembly + bill of materials). Export PNG at 2400 px wide for the thumbnail; put the PDF in public/media/ and set href.',
+    alt: '',
+    caption: 'Sheet 1. Assembly and bill of materials.',
+    src: '',
+  },
+  {
+    id: 'drawing-dimensions',
+    kind: 'image',
+    aspect: '420/297',
+    label: 'Drawing sheet 2: dimensions',
+    where: 'The model, engineering drawings strip',
+    width: 2400,
+    shotNote: 'A3 sheet 2 (dimensions). PNG 2400 px wide + PDF in public/media/.',
+    alt: '',
+    caption: 'Sheet 2. Dimensions.',
+    src: '',
+  },
+  {
+    id: 'drawing-pcb',
+    kind: 'image',
+    aspect: '420/297',
+    label: 'Drawing sheet 3: circuit-board assembly',
+    where: 'The model, engineering drawings strip',
+    width: 2400,
+    shotNote: 'A3 sheet 3 (circuit-board assembly). PNG 2400 px wide + PDF in public/media/.',
+    alt: '',
+    caption: 'Sheet 3. Circuit-board assembly.',
+    src: '',
+  },
+
+  // ── Testing ───────────────────────────────────────────────────────────────
+  {
+    id: 'test-electrodes',
+    kind: 'image',
+    aspect: '4/3',
+    label: 'Photo: electrode placement',
+    where: 'Testing & results',
+    width: 1600,
+    shotNote:
+      'Two photos side by side or one composite: gel electrodes placed for the wrist-to-wrist test, and both on one wrist. Forearms only.',
+    alt: '',
+    caption: 'Electrode placement for the wrist-to-wrist and one-wrist tests.',
+    src: '',
+  },
+  {
+    id: 'study-chart',
+    kind: 'chart',
+    aspect: '16/9',
+    label: 'Hydration study chart',
+    where: 'Testing & results, study block',
+    width: 1600,
+    shotNote:
+      'Drawn automatically once data/study.csv exists (columns: person, condition, weight_kg, bioz_ohm). Only set src if you want to use an exported image instead.',
+    alt: '',
+    caption: '',
+    src: '',
+  },
+
+  // ── Safety ────────────────────────────────────────────────────────────────
+  {
+    id: 'safety-setup',
+    kind: 'image',
+    aspect: '4/3',
+    label: 'Photo: supervised test session',
+    where: 'Safety',
+    width: 1600,
+    shotNote:
+      'The test table during a session: laptop visibly unplugged (no charger), prototype, scale, coach in frame from behind or at the edge. No student faces needed.',
+    alt: '',
+    caption: 'A test session. Laptop on battery, coach present.',
+    src: '',
+  },
+
+  // ── Team ──────────────────────────────────────────────────────────────────
+  {
+    id: 'team-photo',
+    kind: 'image',
+    aspect: '16/9',
+    label: 'Team photo',
+    where: 'Team',
+    width: 2000,
+    shotNote: 'The team at the bench with the prototype, working (not posing in a row). Daylight. Check every parent is fine with it being public.',
+    alt: '',
+    caption: '',
+    src: '',
+  },
+  { id: 'member-1', kind: 'image', aspect: '4/5', label: 'Member photo 1', where: 'Team, member card', width: 800, shotNote: 'Head-and-shoulders, plain wall, daylight, same framing for everyone. Or a hands-at-work photo if a teammate prefers not to show their face.', alt: '', caption: '', src: '' },
+  { id: 'member-2', kind: 'image', aspect: '4/5', label: 'Member photo 2', where: 'Team, member card', width: 800, shotNote: 'Same framing as member-1.', alt: '', caption: '', src: '' },
+  { id: 'member-3', kind: 'image', aspect: '4/5', label: 'Member photo 3', where: 'Team, member card', width: 800, shotNote: 'Same framing as member-1.', alt: '', caption: '', src: '' },
+  { id: 'member-4', kind: 'image', aspect: '4/5', label: 'Member photo 4', where: 'Team, member card', width: 800, shotNote: 'Same framing as member-1.', alt: '', caption: '', src: '' },
+  { id: 'coach', kind: 'image', aspect: '4/5', label: 'Coach photo', where: 'Team, coach card', width: 800, shotNote: 'Same framing as the member photos.', alt: '', caption: '', src: '' },
+];

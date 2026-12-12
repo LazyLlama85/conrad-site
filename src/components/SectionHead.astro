@@ -1,0 +1,16 @@
+---
+import { r } from '../lib/text';
+interface Props {
+  num: string;
+  kicker: string;
+  title: string;
+  lead?: string;
+  id: string;
+}
+const { num, kicker, title, lead, id } = Astro.props;
+---
+<header class="sec-head">
+  <p class="kicker"><span class="kicker-n">{num}</span><span class="kicker-sep" aria-hidden="true">/</span>{kicker}</p>
+  <h2 id={`${id}-h`} set:html={r(title)} />
+  {lead && <p class="lead" set:html={r(lead)} />}
+</header>

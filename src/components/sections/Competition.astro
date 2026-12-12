@@ -1,0 +1,47 @@
+---
+import SectionHead from '../SectionHead.astro';
+import { copy } from '../../../content/site';
+import { rows, columns, alsoOnMarket, type Cell } from '../../../content/competition';
+import { r } from '../../lib/text';
+const c = copy.competition;
+const keys = Object.keys(columns) as (keyof typeof columns)[];
+const markText: Record<Cell['v'], string> = { yes: 'Yes', no: 'No', partly: 'Partly', unproven: 'Not proven', text: '' };
+---
+<section id="competition" class="sec" aria-labelledby="competition-h">
+  <div class="wrap">
+    <SectionHead id="competition" num="08" kicker={c.kicker} title={c.title} lead={c.lead} />
+    <div class="table-wrap table-wrap--scroll" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways on small screens">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col">Option</th>
+            {keys.map((k) => <th scope="col">{columns[k]}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr class:list={{ ours: row.ours }}>
+                <th scope="row" set:html={r(row.name)} />
+                {keys.map((k) => {
+                  const cell = row[k] as Cell;
+                  return (
+                    <td>
+                      {cell.v !== 'text' && <span class={`mark mark--${cell.v}`}>{markText[cell.v]}</span>}
+                      <span set:html={r(cell.t)} />
+                    </td>
+                  );
+                })}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="difference" set:html={r(c.difference)} />
+    <h3 class="sub">{c.alsoTitle}</h3>
+    <ul class="also">
+      {alsoOnMarket.map((a) => <li set:html={r(a)} />)}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import SectionHead from '../SectionHead.astro';
+import { copy } from '../../../content/site';
+import { r } from '../../lib/text';
+const m = copy.market;
+---
+<section id="market" class="sec" aria-labelledby="market-h">
+  <div class="wrap">
+    <SectionHead id="market" num="07" kicker={m.kicker} title={m.title} />
+    <div class="market-grid">
+      <ol class="customers">
+        {
+          m.customers.map((c) => (
+            <li>
+              <h3>{c.name}</h3>
+              <p set:html={r(c.need)} />
+            </li>
+          ))
+        }
+      </ol>
+      <div class="early">
+        <p class="mono early-k">{m.earlyTitle}</p>
+        <p class="early-t" set:html={r(m.early)} />
+      </div>
+    </div>
+    <h3 class="sub">{m.sizeTitle}</h3>
+    <dl class="kv kv--figures">
+      {
+        m.size.map((x) => (
+          <div>
+            <dt set:html={r(x.k)} />
+            <dd set:html={r(x.v)} />
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+---
+import SectionHead from '../SectionHead.astro';
+import MediaSlot from '../MediaSlot.astro';
+import { copy } from '../../../content/site';
+import { r } from '../../lib/text';
+const p = copy.problem;
+---
+<section id="problem" class="sec" aria-labelledby="problem-h">
+  <div class="wrap">
+    <SectionHead id="problem" num="02" kicker={p.kicker} title={p.title} />
+    <div class="split split--story">
+      <blockquote class="story">
+        {p.story.map((s) => <p set:html={r(s)} />)}
+        <footer class="story-by" set:html={r(p.storyByline)} />
+      </blockquote>
+      <MediaSlot id="story-photo" sizes="(min-width: 960px) 40vw, 100vw" />
+    </div>
+
+    <h3 class="sub">{p.factsTitle}</h3>
+    <ol class="facts">
+      {
+        p.facts.map((f) => (
+          <li>
+            <span class="fact-fig" set:html={r(f.figure)} />
+            <p set:html={r(f.text)} />
+          </li>
+        ))
+      }
+    </ol>
+    <p class="gap" set:html={r(p.gap)} />
+  </div>
+</section>

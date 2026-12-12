@@ -1,0 +1,107 @@
+/* Print: a clean, paginated copy a judge can read on paper. */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  :root {
+    --paper: #fff;
+    --paper-deep: #f3f3f3;
+  }
+  html,
+  body {
+    background: #fff !important;
+    font-size: 10.5pt;
+  }
+  body::before,
+  .site-head,
+  .skip,
+  .lightbox,
+  .slot-zoom-hint,
+  .video-play,
+  .hero-cta,
+  .chart-svg--narrow,
+  .chart-data summary {
+    display: none !important;
+  }
+  .chart-svg--wide {
+    display: block !important;
+  }
+  .print-only {
+    display: inline !important;
+  }
+  .sec {
+    padding-block: 10mm;
+    break-before: auto;
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  figure,
+  .chart,
+  table,
+  tr,
+  .readout,
+  .limits li,
+  .person,
+  .ms,
+  .kv > div {
+    break-inside: avoid;
+  }
+  a {
+    color: inherit;
+  }
+  .refs a::after,
+  .site-foot a[href^='http']::after {
+    content: ' (' attr(href) ')';
+  }
+  .table-wrap--scroll {
+    overflow: visible;
+  }
+  .compare {
+    min-width: 0;
+    font-size: 8.5pt;
+  }
+  .compare thead th:first-child,
+  .compare tbody th {
+    position: static;
+  }
+  .early {
+    background: #fff;
+    color: #000;
+    border: 1.5pt solid #000;
+  }
+  .site-foot {
+    background: #fff;
+    color: #000;
+    border-top: 1pt solid #000;
+    padding-block: 6mm;
+  }
+  .site-foot a {
+    color: #000;
+  }
+  .foot-meta {
+    color: #333;
+  }
+  .video-facade {
+    aspect-ratio: auto;
+    background: none;
+    height: auto;
+  }
+  .video-poster img,
+  .video-poster picture {
+    display: none;
+  }
+  .spark path {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+  .ph-slot {
+    background: #fafafa;
+  }
+  .chart-data[open] summary,
+  .chart-data {
+    display: none;
+  }
+}

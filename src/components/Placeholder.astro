@@ -1,0 +1,25 @@
+---
+/** Dashed "not yet shot" frame of the correct aspect ratio. Never looks broken. */
+interface Props {
+  id: string;
+  label: string;
+  aspect: [number, number];
+  width: number;
+  note: string;
+  kind?: string;
+}
+const { id, label, aspect, width, note, kind = 'image' } = Astro.props;
+const height = Math.round((width * aspect[1]) / aspect[0]);
+---
+<div class="ph-slot" style={`aspect-ratio:${aspect[0]}/${aspect[1]}`} data-kind={kind}>
+  <span class="ph-c ph-c--tl" aria-hidden="true"></span>
+  <span class="ph-c ph-c--tr" aria-hidden="true"></span>
+  <span class="ph-c ph-c--bl" aria-hidden="true"></span>
+  <span class="ph-c ph-c--br" aria-hidden="true"></span>
+  <div class="ph-body">
+    <p class="ph-id"><span>{kind}</span> {id}</p>
+    <p class="ph-label">{label}</p>
+    <p class="ph-size">{width} × {height} px</p>
+    <p class="ph-note">{note}</p>
+  </div>
+</div>

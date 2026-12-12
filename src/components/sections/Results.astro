@@ -1,0 +1,199 @@
+---
+import SectionHead from '../SectionHead.astro';
+import MediaSlot from '../MediaSlot.astro';
+import Chart from '../Chart.astro';
+import { copy } from '../../../content/site';
+import { tests } from '../../../content/tests';
+import { r } from '../../lib/text';
+import { computeData, ohm, pct, type Measured } from '../../lib/stats';
+import { lttb } from '../../lib/csv';
+import { linePlot, dotPlot, scatterPlot, WIDE, MEDIUM, NARROW, type LineStyle } from '../../lib/plot';
+import { getMedia } from '../../lib/media';
+
+const c = copy.results;
+const d = computeData();
+const styles: LineStyle[] = ['accent', 'ink', 'dash'];
+const toPts = (m: Measured, n = 420) => (m.series ? lttb(m.series.t, m.series.z, n) : []);
+const src = `${tests.instrument}. Routine: wait ${tests.routine.settleMin} min, record ${tests.routine.recordS} s, average the last ${tests.routine.averageLastS} s.`;
+const fmtS = (v: number) => `${v.toFixed(0)} s`;
+
+const summaryRow = (m: Measured) => [
+  m.label,
+  m.series ? m.series.t.length : '-',
+  m.series ? fmtS(m.series.t[m.series.t.length - 1]) : '-',
+  m.steady ? `${m.steady.mean.toFixed(1)} Ω` : `${m.logged} Ω (logged)`,
+  m.steady ? `${m.steady.sd.toFixed(2)} Ω` : '-',
+];
+const summaryHead = ['Run', 'Samples', 'Length', `Steady value (last ${tests.routine.averageLastS} s)`, 'SD in window'];
+
+// Chart 1: three runs overlaid
+const runsWith = d.runs.filter((m) => m.series && m.series.t.length > 1);
+const runOpts = (size: typeof WIDE) =>
+  linePlot(
+    {
+      id: 'runs',
+      title: c.chartRuns.title,
+      desc: `BioZ in ohms over time for ${runsWith.length} wrist-to-wrist runs. Steady values: ${runsWith.map((m) => `${m.label} ${ohm(m.value)}`).join(', ')}.`,
+      series: runsWith.map((m, i) => ({ label: m.label, points: toPts(m, size === WIDE ? 420 : 220), style: styles[i % 3] })),
+      xLabel: 'Time (s)',
+      yLabel: 'BioZ (Ω)',
+      bands: runsWith.map((m) => ({ x0: m.steady!.from, x1: m.steady!.to })),
+    },
+    size,
+  );
+const runsWide = runsWith.length ? runOpts(WIDE) : undefined;
+const runsNarrow = runsWith.length ? runOpts(NARROW) : undefined;
+
+// Chart 2: wrist-to-wrist vs one wrist
+const cmp = [d.runs[0], d.oneWrist].filter((m) => m.series && m.series.t.length > 1);
+const cmpOpts = (size: typeof WIDE) =>
+  linePlot(
+    {
+      id: 'compare',
+      title: c.chartCompare.title,
+      desc: `Wrist to wrist steady value ${ohm(d.runs[0].value)}, one wrist ${ohm(d.oneWrist.value)}.`,
+      series: cmp.map((m, i) => ({ label: m === d.oneWrist ? 'One wrist' : `Wrist to wrist (${m.label})`, points: toPts(m, size === NARROW ? 220 : 360), style: i === 0 ? 'ink' : 'accent' })),
+      xLabel: 'Time (s)',
+      yLabel: 'BioZ (Ω)',
+    },
+    size,
+  );
+const cmpWide = cmp.length === 2 ? cmpOpts(MEDIUM) : undefined;
+const cmpNarrow = cmp.length === 2 ? cmpOpts(NARROW) : undefined;
+
+// Chart 3: steady values (works from logged values too; the source line says which)
+const dotOpts = (size: typeof WIDE) =>
+  dotPlot(
+    {
+      id: 'steady',
+      title: c.chartSteady.title,
+      desc: `Steady values ${d.runs.map((m) => `${m.label} ${ohm(m.value)}`).join(', ')}. Mean ${ohm(d.runMean)}, spread ${pct(d.spreadPct)}.`,
+      items: d.runs.map((m) => ({ label: m.label, value: m.value, valueText: ohm(m.value) })),
+      xLabel: 'BioZ (Ω)',
+      meanText: `mean ${ohm(d.runMean)}`,
+    },
+    size,
+  );
+const dotSource = d.allRunCsv ? `Computed from the CSV logs. ${src}` : 'Values from our test log. This chart recomputes itself from the CSV files once they are in data/.';
+
+// Study
+const st = d.study;
+const studyEntry = getMedia('study-chart');
+const scatterOpts = (size: typeof WIDE) =>
+  scatterPlot(
+    {
+      id: 'study',
+      title: c.study.chartTitle,
+      desc: `${st.points.length} before/after pairs from ${st.people} people.`,
+      points: st.points.map((p) => ({ x: p.dWeightPct, y: p.dBiozPct, label: p.person, group: p.condition.replaceAll('_', ' ') })),
+      xLabel: 'Body weight change (%)',
+      yLabel: 'BioZ change (%)',
+    },
+    size,
+  );
+const studyGroups = [...new Set(st.points.map((p) => p.condition.replaceAll('_', ' ')))];
+const runFiles = d.runs.filter((m) => m.hasFile).map((m) => m.file);
+---
+<section id="results" class="sec" aria-labelledby="results-h">
+  <div class="wrap">
+    <SectionHead id="results" num="05" kicker={c.kicker} title={c.title} lead={c.lead} />
+    <p class="routine"><span class="mono tag">Method</span> <span set:html={r(c.routine)} /></p>
+
+    <dl class="readouts">
+      {
+        c.readouts.map((x) => (
+          <div class="readout">
+            <dt class="mono">{x.label}</dt>
+            <dd class="readout-v" set:html={r(x.value)} />
+            <dd class="readout-t" set:html={r(x.text)} />
+          </div>
+        ))
+      }
+    </dl>
+    <p class="data-source mono" set:html={r('Numbers {{data.source}}.')} />
+
+    <div class="charts">
+      <Chart
+        id="runs"
+        title={c.chartRuns.title}
+        note={c.chartRuns.note}
+        source={src}
+        files={runFiles}
+        wide={runsWide}
+        narrow={runsNarrow}
+        legend={[...runsWith.map((m, i) => ({ label: m.label, style: styles[i % 3] })), { label: `Last ${tests.routine.averageLastS} s`, style: 'band' as const }]}
+        table={{ head: summaryHead, rows: d.runs.map(summaryRow) }}
+        empty={{ label: 'Chart: three wrist-to-wrist runs overlaid', note: `Drawn automatically when ${tests.runs.map((x) => x.file).join(', ')} are in data/.` }}
+      />
+      <div class="charts-pair">
+        <Chart
+          id="compare"
+          title={c.chartCompare.title}
+          note={c.chartCompare.note}
+          source={src}
+          files={cmp.map((m) => m.file)}
+          wide={cmpWide}
+          narrow={cmpNarrow}
+          legend={[{ label: 'Wrist to wrist', style: 'ink' }, { label: 'One wrist', style: 'accent' }]}
+          table={{ head: summaryHead, rows: [d.runs[0], d.oneWrist].map(summaryRow) }}
+          empty={{ label: 'Chart: wrist to wrist vs one wrist', note: `Drawn automatically when ${tests.runs[0].file} and ${tests.oneWrist.file} are in data/.`, aspect: [4, 3] }}
+        />
+        <Chart
+          id="steady"
+          title={c.chartSteady.title}
+          note={`${c.chartSteady.note} Spread (highest minus lowest, over the mean): ${pct(d.spreadPct)}.`}
+          source={dotSource}
+          files={runFiles}
+          wide={dotOpts(MEDIUM)}
+          narrow={dotOpts(NARROW)}
+          legend={[{ label: 'Steady value', style: 'dot' }, { label: 'Mean', style: 'ref' }, { label: 'Range', style: 'band' }]}
+          table={{ head: ['Run', 'Steady value', 'Difference from mean'], rows: d.runs.map((m) => [m.label, ohm(m.value), pct(((m.value - d.runMean) / d.runMean) * 100, 2)]) }}
+        />
+      </div>
+    </div>
+
+    <MediaSlot id="test-electrodes" sizes="(min-width: 960px) 50vw, 100vw" class="test-photo" />
+
+    <div class="study" id="study">
+      <h3 class="sub">{c.study.title}</h3>
+      <p set:html={r(c.study.method)} />
+      <p class="study-result" set:html={r(c.study.result)} />
+      {
+        st.points.length > 0 ? (
+          <Chart
+            id="study"
+            title={c.study.chartTitle}
+            note="Each point is one person: a later reading compared with their own before reading. If the sensor tracks body water, people who lost weight (left of zero) should read higher (above zero), and drinking should move points down and to the right."
+            source={`data/${tests.study.file}, ${st.people} people.`}
+            files={[tests.study.file]}
+            wide={scatterOpts(WIDE)}
+            narrow={scatterOpts(NARROW)}
+            legend={studyGroups.map((g, i) => ({ label: g, style: i % 2 ? ('hollow' as const) : ('dot' as const) }))}
+            table={{
+              head: ['Person', 'Condition', 'Weight before (kg)', 'Weight after (kg)', 'Weight change', 'BioZ before (Ω)', 'BioZ after (Ω)', 'BioZ change'],
+              rows: st.points.map((p) => [p.person, p.condition, p.before.weight.toFixed(2), p.after.weight.toFixed(2), pct(p.dWeightPct, 2), p.before.bioz.toFixed(0), p.after.bioz.toFixed(0), pct(p.dBiozPct, 2)]),
+            }}
+          />
+        ) : (
+          <MediaSlot id="study-chart" label={studyEntry.label} shotNote={studyEntry.shotNote} />
+        )
+      }
+    </div>
+
+    <aside class="limits" aria-labelledby="limits-h">
+      <h3 id="limits-h">{c.limitsTitle}</h3>
+      <ol>
+        {
+          c.limits.map((l) => (
+            <li>
+              <p class="limit-issue" set:html={r(l.issue)} />
+              <p class="limit-next">
+                <span class="mono">Next</span> <span set:html={r(l.next)} />
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </aside>
+  </div>
+</section>

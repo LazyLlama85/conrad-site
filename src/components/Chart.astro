@@ -1,0 +1,102 @@
+---
+/**
+ * Chart frame: title + HTML legend, two SVG sizes (wide/narrow so labels stay
+ * readable on phones), note, source line with CSV downloads, and a data table
+ * for screen readers and skeptical judges. Without data it shows a placeholder.
+ */
+import Placeholder from './Placeholder.astro';
+import { url } from '../lib/text';
+
+interface Legend {
+  label: string;
+  style: 'accent' | 'ink' | 'muted' | 'dash' | 'band' | 'ref' | 'dot' | 'hollow';
+}
+interface Props {
+  id: string;
+  title: string;
+  note?: string;
+  source: string;
+  files?: string[];
+  wide?: string;
+  narrow?: string;
+  legend?: Legend[];
+  table?: { head: string[]; rows: (string | number)[][] };
+  /** Shown when there is no data yet */
+  empty?: { label: string; note: string; aspect?: [number, number] };
+}
+const { id, title, note, source, files = [], wide, narrow, legend = [], table, empty } = Astro.props;
+const has = Boolean(wide);
+---
+<figure class="chart" id={`chart-${id}`}>
+  <figcaption class="chart-head">
+    <span class="chart-title">{title}</span>
+    {
+      has && legend.length > 0 && (
+        <span class="legend">
+          {legend.map((l) => (
+            <span class="legend-item">
+              <span class={`key key--${l.style}`} aria-hidden="true" />
+              {l.label}
+            </span>
+          ))}
+        </span>
+      )
+    }
+  </figcaption>
+  {
+    has ? (
+      <>
+        <div class="chart-svg chart-svg--wide" set:html={wide} />
+        <div class="chart-svg chart-svg--narrow" set:html={narrow ?? wide} />
+      </>
+    ) : (
+      empty && <Placeholder id={`chart-${id}`} kind="chart" label={empty.label} aspect={empty.aspect ?? [16, 9]} width={1600} note={empty.note} />
+    )
+  }
+  {has && note && <p class="chart-note">{note}</p>}
+  <p class="chart-src">
+    <span class="mono">Source:</span> {source}
+    {
+      files.length > 0 && (
+        <>
+          {' · '}
+          {files.map((fl, i) => (
+            <>
+              {i > 0 && ', '}
+              <a href={url(`data/${fl}`)} download>
+                {fl}
+              </a>
+            </>
+          ))}
+        </>
+      )
+    }
+  </p>
+  {
+    has && table && (
+      <details class="chart-data">
+        <summary>Data table</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                {table.head.map((h) => (
+                  <th scope="col">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr>
+                  {row.map((c) => (
+                    <td>{c}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    )
+  }
+</figure>

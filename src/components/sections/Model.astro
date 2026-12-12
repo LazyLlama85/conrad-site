@@ -1,0 +1,33 @@
+---
+import SectionHead from '../SectionHead.astro';
+import MediaSlot from '../MediaSlot.astro';
+import { copy } from '../../../content/site';
+import { r } from '../../lib/text';
+const m = copy.model;
+const [first, ...rest] = m.gallery;
+---
+<section id="model" class="sec" aria-labelledby="model-h">
+  <div class="wrap">
+    <SectionHead id="model" num="04" kicker={m.kicker} title={m.title} lead={m.lead} />
+    <div class="gallery">
+      <MediaSlot id={first} class="g-wide" fit="contain" sizes="(min-width: 1200px) 1100px, 100vw" />
+      {rest.map((id) => <MediaSlot id={id} sizes="(min-width: 960px) 25vw, (min-width: 600px) 50vw, 100vw" />)}
+    </div>
+    <p class="footprint mono" set:html={r(m.footprint)} />
+
+    <h3 class="sub">{m.prototypeTitle}</h3>
+    <div class="gallery gallery--two">
+      {m.prototype.map((id) => <MediaSlot id={id} fit={id.includes('diagram') ? 'contain' : 'cover'} sizes="(min-width: 960px) 50vw, 100vw" zoom={id.includes('diagram')} />)}
+    </div>
+
+    <div class="drawings">
+      <div class="drawings-head">
+        <h3 class="sub">{m.drawingsTitle}</h3>
+        <p class="muted">{m.drawingsNote}</p>
+      </div>
+      <div class="drawings-strip">
+        {m.drawings.map((id) => <MediaSlot id={id} fit="contain" zoom sizes="(min-width: 960px) 33vw, 100vw" />)}
+      </div>
+    </div>
+  </div>
+</section>
