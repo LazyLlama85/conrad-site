@@ -97,12 +97,6 @@ const navHref = (id: string) => (home ? `#${id}` : `${url('/')}#${id}`);
       </div>
     </footer>
 
-    <dialog class="lightbox" aria-label="Full-size image">
-      <form method="dialog"><button class="lightbox-close" aria-label="Close">Close ✕</button></form>
-      <img alt="" />
-      <p class="lightbox-cap"></p>
-    </dialog>
-
     <script>
       // 1. Video facade: load the player only after a click.
       document.querySelectorAll<HTMLElement>('.video-facade').forEach((el) => {
@@ -146,20 +140,32 @@ const navHref = (id: string) => (home ? `#${id}` : `${url('/')}#${id}`);
         links.forEach((_, id) => { const s = id && document.getElementById(id); if (s) spy.observe(s); });
       }
 
-      // 4. Drawings open in a lightbox (plain link without JS).
-      const dlg = document.querySelector<HTMLDialogElement>('dialog.lightbox');
-      if (dlg && typeof dlg.showModal === 'function') {
-        document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]').forEach((a) => {
-          if (/\.pdf($|\?)/i.test(a.href)) return; // PDFs open in a new tab
+      // 4. Drawings open in a lightbox (plain link without JS). The dialog is
+      //    built on first use, so pages with nothing to zoom carry no stray
+      //    "Close" button in their text.
+      const zoomLinks = [...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')].filter((a) => !/\.pdf($|\?)/i.test(a.href)); // PDFs open in a new tab
+      let dlg: HTMLDialogElement | null = null;
+      const lightbox = (): HTMLDialogElement => {
+        if (dlg) return dlg;
+        dlg = document.createElement('dialog');
+        dlg.className = 'lightbox';
+        dlg.setAttribute('aria-label', 'Full-size image');
+        dlg.innerHTML = '<form method="dialog"><button class="lightbox-close" aria-label="Close">Close ✕</button></form><img alt="" /><p class="lightbox-cap"></p>';
+        dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg!.close(); });
+        document.body.append(dlg);
+        return dlg;
+      };
+      if (zoomLinks.length && typeof HTMLDialogElement === 'function' && 'showModal' in HTMLDialogElement.prototype) {
+        zoomLinks.forEach((a) => {
           a.addEventListener('click', (e) => {
             e.preventDefault();
-            dlg.querySelector('img')!.src = a.href;
-            dlg.querySelector('img')!.alt = a.querySelector('img')?.alt ?? '';
-            dlg.querySelector('.lightbox-cap')!.textContent = a.dataset.caption ?? '';
-            dlg.showModal();
+            const d = lightbox();
+            d.querySelector('img')!.src = a.href;
+            d.querySelector('img')!.alt = a.querySelector('img')?.alt ?? '';
+            d.querySelector('.lightbox-cap')!.textContent = a.dataset.caption ?? '';
+            d.showModal();
           });
         });
-        dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
       }
     </script>
   </body>

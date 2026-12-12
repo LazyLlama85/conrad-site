@@ -18,7 +18,8 @@ npm install
 npm run dev
 ```
 
-Opens a live preview at http://localhost:4321 that reloads as you edit.
+Opens a live preview at http://localhost:4321 that reloads as you edit. This is **draft
+mode**: yellow highlights, shot notes in every empty frame, and setup tips. Only you see it.
 
 ```bash
 npm run build
@@ -31,7 +32,17 @@ Builds `dist/`, regenerates `TODO.md` and `MEDIA_SHOTLIST.md`, and runs the chec
 npm run preview
 ```
 
-Builds, then serves `dist/` exactly as it will be deployed.
+Builds, then serves `dist/` exactly as it will be deployed: the **public** version. Empty
+frames are plain grey boxes, missing text is a small grey label ("Product name"), and no
+building notes are in the HTML at all.
+
+```bash
+npm run preview:draft
+```
+
+The same full build with the draft notes switched on, for screenshots or printing a
+to-do copy. Never deploy this one: `npm run build` (what GitHub runs) is always public,
+and its checks fail if draft notes ever reach the public HTML.
 
 ## Where things live
 
@@ -59,10 +70,12 @@ You never need to touch `src/` to change content.
 | `{{PRODUCT_NAME}}` | the product name from `site.config.ts` |
 | `{{data.runSpread}}` | a number computed from `data/` (list at the top of `content/site.ts`) |
 | `[^sawka2015]` | a superscript citation linking to `/references` |
-| `[VERIFY: 1.5%]` | a yellow highlight with a VERIFY tag, listed in `TODO.md` |
+| `[VERIFY: 1.5%]` | draft: yellow VERIFY highlight. Public: just "1.5%" |
+| `[CHECK: note]` / `[VERIFY]` | draft: a note to the team. Public: hidden |
+| `[NUMBER: what it is]` (any other kind) | draft: yellow highlight. Public: a grey "Number" label |
 | `**bold**` | **bold** |
 
-Placeholders are any `[CAPS: text]`. They show in yellow so nothing unfinished can slip
+Placeholders are any `[CAPS: text]`. In draft mode they show in yellow so nothing unfinished can slip
 through, and `TODO.md` lists every one by section. **Before submitting, `TODO.md` should
 be empty** (or contain only things you have deliberately chosen to leave).
 
@@ -148,7 +161,8 @@ build with `BASE_PATH=/sub-path/ SITE_URL=https://host npm run build`.
 - images without alt text, filled media slots without `alt`;
 - broken internal links or missing `#anchors`;
 - MP4 files over 5 MB;
-- a `noindex` switch that doesn't match the meta tag and robots.txt.
+- a `noindex` switch that doesn't match the meta tag and robots.txt;
+- draft notes or building instructions in the public build.
 
 `npm run check -- --external` also opens every external link (references) and reports dead ones.
 

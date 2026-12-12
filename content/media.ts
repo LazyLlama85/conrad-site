@@ -139,7 +139,7 @@ export const media: MediaEntry[] = [
     shotNote: 'Our labelled exploded smartwatch render. Export at 2400 px wide on a light background so labels stay readable.',
     alt: '',
     caption:
-      'Exploded view with our module labelled. The model runs on the watch\'s own processor, so the module adds only sensors and electrodes, no extra chip.',
+      'Exploded view with our module labelled. The model runs on the watch\'s own processor, so the module adds the bioimpedance chip and electrodes but no processor of its own.',
     src: '',
   },
   {

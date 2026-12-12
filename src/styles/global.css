@@ -139,6 +139,16 @@ strong {
   top: var(--s2);
 }
 
+/* Text for screen readers and copy-paste only (keeps "No" and "Checked…" apart). */
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ── Inline placeholders: [KIND: text] ──────────────────────────────────── */
 mark.ph {
   background: var(--ph);
@@ -166,6 +176,23 @@ mark.ph--bare {
 h1 mark.ph--bare {
   font-size: 0.62em;
   letter-spacing: 0;
+}
+
+/* Public build: missing content is a quiet grey box with its name, no highlight. */
+.tbd {
+  display: inline-block;
+  padding: 0 0.4em;
+  background: var(--paper-deep);
+  color: var(--ink-muted);
+  border-radius: 2px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-indent: 0;
+}
+h1 .tbd {
+  font-size: 0.62em;
+  font-weight: 600;
+  vertical-align: 0.12em;
 }
 
 /* ── Header + nav ───────────────────────────────────────────────────────── */
@@ -589,6 +616,11 @@ main {
     repeating-linear-gradient(135deg, transparent 0 11px, rgb(21 25 28 / 0.035) 11px 12px),
     var(--paper-deep);
   border: 1.5px dashed color-mix(in srgb, var(--ink) 38%, transparent);
+}
+.ph-slot--public {
+  padding: 0;
+  background: var(--paper-deep);
+  border: 0;
 }
 .ph-c {
   position: absolute;
@@ -1398,6 +1430,7 @@ tbody th {
   padding-right: var(--s4);
 }
 .compare td {
+  position: relative; /* keeps the hidden .vh separators inside the scrolling table */
   width: 21%;
 }
 .compare .mark {

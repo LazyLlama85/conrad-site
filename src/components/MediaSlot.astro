@@ -9,6 +9,7 @@ import Placeholder from './Placeholder.astro';
 import type { MediaKind } from '../../content/media';
 import { getMedia, resolveImage, publicHref, parseAspect } from '../lib/media';
 import { r } from '../lib/text';
+import { DRAFT } from '../lib/draft';
 
 interface Props {
   id: string;
@@ -40,7 +41,8 @@ const m = {
 const aspect = parseAspect(m.aspect);
 const fit = p.fit ?? 'cover';
 const sizes = p.sizes ?? '(min-width: 1200px) 1100px, 100vw';
-const showCaption = p.showCaption ?? true;
+// A caption under an empty grey box reads oddly, so the public build hides it until the media exists.
+const showCaption = (p.showCaption ?? true) && (Boolean(m.src) || DRAFT);
 
 const img = m.kind === 'image' || m.kind === 'chart' ? resolveImage(m.src) : null;
 const widths = img ? [480, 800, 1200, 1600, 2400].filter((w) => w < img.width).concat(img.width) : [];

@@ -1,5 +1,10 @@
 ---
-/** Dashed "not yet shot" frame of the correct aspect ratio. Never looks broken. */
+/**
+ * Empty media frame of the correct aspect ratio. Never looks broken.
+ * Draft mode: dashed frame with the shot note, size and id (for the team).
+ * Public build: a plain grey box, no text, hidden from screen readers.
+ */
+import { DRAFT } from '../lib/draft';
 interface Props {
   id: string;
   label: string;
@@ -11,6 +16,9 @@ interface Props {
 const { id, label, aspect, width, note, kind = 'image' } = Astro.props;
 const height = Math.round((width * aspect[1]) / aspect[0]);
 ---
+{!DRAFT ? (
+  <div class="ph-slot ph-slot--public" style={`aspect-ratio:${aspect[0]}/${aspect[1]}`} aria-hidden="true" />
+) : (
 <div class="ph-slot" style={`aspect-ratio:${aspect[0]}/${aspect[1]}`} data-kind={kind}>
   <span class="ph-c ph-c--tl" aria-hidden="true"></span>
   <span class="ph-c ph-c--tr" aria-hidden="true"></span>
@@ -23,3 +31,4 @@ const height = Math.round((width * aspect[1]) / aspect[0]);
     <p class="ph-note">{note}</p>
   </div>
 </div>
+)}

@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { tests } from '../../content/tests';
 import { parseBioZ, parseTable, type Series } from './csv';
+import { DRAFT } from './draft';
 
 // CONRAD_DATA_DIR lets you test with another folder of CSVs without touching data/.
 export const DATA_DIR = path.resolve(process.cwd(), process.env.CONRAD_DATA_DIR ?? 'data');
@@ -165,7 +166,7 @@ export function computeData(): DataSet {
     'data.runMean': ohm(runMean),
     'data.runSpread': pct(spreadPct),
     'data.oneWrist': oneWrist.hasFile ? ohm(oneWrist.value) : `about ${ohm(oneWrist.value)}`,
-    'data.source': allRunCsv ? 'computed from our CSV logs' : 'from our test log (charts appear once the CSV files are added)',
+    'data.source': allRunCsv ? 'computed from our CSV logs' : DRAFT ? 'from our test log (charts appear once the CSV files are added)' : 'from our test log',
   };
 
   if (warnings.length && !cache) for (const w of warnings) console.warn(`[data] ${w}`);

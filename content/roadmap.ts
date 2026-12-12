@@ -30,7 +30,7 @@ export const roadmap: Milestone[] = [
   {
     date: '[DATE]',
     title: 'First repeatability data',
-    detail: 'Three wrist-to-wrist runs on one person within 1-2% of each other. Fixed measurement routine.',
+    detail: 'Three wrist-to-wrist runs on one person, spread {{data.runSpread}} (highest minus lowest, over the mean). Fixed measurement routine.',
     status: 'done',
   },
   {

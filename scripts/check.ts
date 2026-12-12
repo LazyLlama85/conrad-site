@@ -4,6 +4,7 @@
  *   node scripts/check.ts --external → also pings every external link
  * Errors (exit 1): banned words, em dashes, missing alt, broken internal
  * links/anchors, oversized video, noindex mismatch.
+ * Errors also: draft notes or building instructions in the public build.
  * Warnings: placeholders still on the page.
  */
 import fs from 'node:fs';
@@ -75,7 +76,12 @@ for (const p of pages) {
     if (!/\salt=/.test(m[0])) errors.push(`${rel}: <img> without alt: ${m[0].slice(0, 100)}`);
   }
 
-  placeholderCount += (html.match(/class="ph[ "]/g) ?? []).length + (html.match(/class="ph-slot"/g) ?? []).length;
+  placeholderCount += (html.match(/class="tbd"/g) ?? []).length + (html.match(/class="ph-slot ph-slot--public"/g) ?? []).length;
+
+  // Building notes must never reach the public build (they belong to `npm run dev` / build:draft).
+  if (/<mark class="ph|class="ph-note"|class="ph-slot"/.test(html)) errors.push(`${rel}: draft notes in the public build (yellow highlights or shot notes). Build without --mode draft.`);
+  const leak = text.match(/[^\n]{0,40}(?:site\.config\.ts|content\/\w+\.ts|public\/media|in data\/|\.csv files? (?:are|is) in)[^\n]{0,40}/);
+  if (leak) errors.push(`${rel}: building instructions visible on the page: "${leak[0].trim()}"`);
 
   for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const u = m[1];

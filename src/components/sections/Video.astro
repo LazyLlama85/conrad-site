@@ -2,11 +2,15 @@
 import SectionHead from '../SectionHead.astro';
 import VideoEmbed from '../VideoEmbed.astro';
 import { copy } from '../../../content/site';
+import { site } from '../../../site.config';
+import { parseVideo } from '../../lib/video';
 const v = copy.video;
+const hasVideo = Boolean(parseVideo(site.videoUrl, site.captionLanguage));
+const lead = hasVideo ? `${v.lead} ${v.captionsNote}` : v.lead;
 ---
 <section id="video" class="sec sec--video" aria-labelledby="video-h">
   <div class="wrap">
-    <SectionHead id="video" num="01" kicker={v.kicker} title={v.title} lead={v.lead} />
+    <SectionHead id="video" num="01" kicker={v.kicker} title={v.title} lead={lead} />
     <VideoEmbed />
   </div>
 </section>

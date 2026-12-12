@@ -9,6 +9,7 @@ import { computeData, ohm, pct, type Measured } from '../../lib/stats';
 import { lttb } from '../../lib/csv';
 import { linePlot, dotPlot, scatterPlot, WIDE, MEDIUM, NARROW, type LineStyle } from '../../lib/plot';
 import { getMedia } from '../../lib/media';
+import { DRAFT } from '../../lib/draft';
 
 const c = copy.results;
 const d = computeData();
@@ -74,7 +75,7 @@ const dotOpts = (size: typeof WIDE) =>
     },
     size,
   );
-const dotSource = d.allRunCsv ? `Computed from the CSV logs. ${src}` : 'Values from our test log. This chart recomputes itself from the CSV files once they are in data/.';
+const dotSource = d.allRunCsv ? `Computed from the CSV logs. ${src}` : DRAFT ? 'Values from our test log. This chart recomputes itself from the CSV files once they are in data/.' : 'Values from our test log.';
 
 // Study
 const st = d.study;

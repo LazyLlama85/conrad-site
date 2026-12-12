@@ -13,6 +13,7 @@
     "dev": "astro dev",
     "build": "npm run docs && astro build && node scripts/check.ts",
     "preview": "astro build && astro preview",
+    "preview:draft": "astro build --mode draft && astro preview",
     "start": "astro dev",
     "docs": "node scripts/gen-docs.ts",
     "check": "node scripts/check.ts"

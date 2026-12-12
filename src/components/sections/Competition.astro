@@ -27,7 +27,12 @@ const markText: Record<Cell['v'], string> = { yes: 'Yes', no: 'No', partly: 'Par
                   const cell = row[k] as Cell;
                   return (
                     <td>
-                      {cell.v !== 'text' && <span class={`mark mark--${cell.v}`}>{markText[cell.v]}</span>}
+                      {cell.v !== 'text' && (
+                        <>
+                          <span class={`mark mark--${cell.v}`}>{markText[cell.v]}</span>
+                          <span class="vh">: </span>
+                        </>
+                      )}
                       <span set:html={r(cell.t)} />
                     </td>
                   );

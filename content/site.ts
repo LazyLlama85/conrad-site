@@ -6,7 +6,11 @@
  *    {{PRODUCT_NAME}} {{TEAM_NAME}} {{TAGLINE}}   names from site.config.ts
  *    {{data.run1}} {{data.runSpread}} …           numbers computed from data/ (see list below)
  *    [^sawka2015]                                 citation → superscript link to /references
- *    [KIND: text]                                 yellow placeholder, listed in TODO.md
+ *    [KIND: text]                                 placeholder, listed in TODO.md. Public site:
+ *                                                   [DRAFT: text] / [VERIFY: text] show the text plainly,
+ *                                                   [VERIFY] and [CHECK: note] are hidden,
+ *                                                   any other kind is a grey box ("Product name").
+ *                                                   Yellow highlights + notes only in `npm run dev`.
  *    **bold**                                     bold
  *
  *  Data tokens: data.resistor, data.run1, data.run2, data.run3, data.runMean,
@@ -48,7 +52,7 @@ export const copy = {
       { label: 'Accuracy check, 100 Ω resistor', value: '{{data.resistor}}' },
       { label: 'Run-to-run spread, 3 runs, same person', value: '{{data.runSpread}}' },
       { label: 'Context sensors', value: 'skin temp, heart rate, motion, sweat' },
-      { label: 'Extra chips on a watch', value: 'none, runs on the watch CPU' },
+      { label: 'Added processor', value: 'none, the model runs on the watch\'s own processor' },
     ],
   },
 
@@ -56,7 +60,9 @@ export const copy = {
   video: {
     kicker: 'Innovation Video',
     title: 'The short version, from the people who built it',
-    lead: 'What we built, why, and what our first data shows. Captions are on.',
+    lead: 'What we built, why, and what our first data shows.',
+    /** Added to the lead only once site.config.ts has a video link. */
+    captionsNote: 'Captions are on.',
   },
 
   // ── PROBLEM (Brief: Opportunity) ──────────────────────────────────────────
@@ -109,7 +115,7 @@ export const copy = {
     ],
     model: {
       title: 'The model',
-      text: 'A simple model combines these signals and estimates how much your body water has changed from your own baseline, not from a population average. It alerts at about [VERIFY: 1.5%] drift. It runs on the watch\'s own processor, so no extra chip is needed.',
+      text: 'A simple model combines these signals and estimates how much your body water has changed from your own baseline, not from a population average. It alerts at about [VERIFY: 1.5%] drift. It runs on the watch\'s own processor, so no extra processor is needed. The module does add real parts: the bioimpedance chip (MAX30001G) and the electrodes. The heart-rate, motion and temperature sensors can be shared with the ones a watch already has.',
     },
     sensorsTitle: 'The sensors and why each one is there',
     sensorColumns: ['Sensor', 'What it measures', 'Why we need it', 'In our prototype'],
@@ -121,7 +127,7 @@ export const copy = {
       ['Heart rate', 'Pulse (beats per minute)', 'Tells exercise from rest, so the model knows the context', 'MAX30102'],
       ['Motion', 'Movement (g)', 'Movement shifts the electrodes. We flag those moments.', 'LIS3DH'],
       ['Sweat (GSR)', 'Skin conductance', 'Sweat on the skin lowers resistance without any change in body water', 'Grove GSR sensor'],
-      ['Processor', 'Runs the model', 'No extra chip on a real watch', 'ESP32 Feather V2 (watch processor in the product)'],
+      ['Processor', 'Runs the model', 'No extra processor needed on a real watch', 'ESP32 Feather V2 (watch processor in the product)'],
     ],
     ipTitle: 'What is new, and how we protect it',
     ip: [
@@ -136,7 +142,7 @@ export const copy = {
     kicker: 'The model',
     title: 'What it looks like inside a watch',
     lead: 'Our CAD renders, then the real prototype on our bench. Each caption says what that part does for the person wearing it.',
-    footprint: 'Module footprint: [VERIFY: size in mm from drawing sheet 2, e.g. "30 × 18 mm"]',
+    footprint: 'Module footprint: [SIZE: in mm from drawing sheet 2, e.g. "30 × 18 mm"]',
     gallery: ['render-exploded', 'render-module', 'render-cross-section', 'render-back', 'render-finger-electrodes'],
     prototypeTitle: 'The bench prototype',
     prototype: ['prototype-breadboard', 'wiring-diagram'],
@@ -222,11 +228,11 @@ export const copy = {
     customers: [
       { name: 'Athletes', need: 'They lose water fast in training and need to know before their performance drops.' },
       { name: 'Outdoor workers', need: 'Long shifts in the heat, with no time to stop and check how they are doing.' },
-      { name: 'Older adults', need: 'Thirst can be a weaker signal with age, so a quiet early warning helps them and the people who care for them. [VERIFY: cite][^olderadults]' },
+      { name: 'Older adults', need: 'Thirst can be a weaker signal with age, so a quiet early warning helps them and the people who care for them. [CHECK: confirm the source supports this][^olderadults]' },
     ],
     earlyTitle: 'Early adopters',
     early:
-      'Endurance athletes and their coaches. They already wear watches, already track their training, and feel the cost of dehydration in their results. [VERIFY: matches our Lean Canvas]',
+      'Endurance athletes and their coaches. They already wear watches, already track their training, and feel the cost of dehydration in their results. [CHECK: matches our Lean Canvas]',
     sizeTitle: 'How big it is',
     size: [
       { k: 'Smartwatches shipped per year', v: '[NUMBER: units per year, add source][^market]' },
@@ -250,18 +256,18 @@ export const copy = {
     kicker: 'Business model',
     title: 'We license it to the people who make watches',
     model:
-      'We do not plan to make watches. We license the sensor design and the algorithm to companies that do. They build it into their next model and pay us per watch shipped. [VERIFY: per-unit royalty or one-time license]',
+      'We do not plan to make watches. We license the sensor design and the algorithm to companies that do. They build it into their next model and pay us per watch shipped. [CHECK: per-unit royalty or one-time license]',
     costTitle: 'What the module costs',
     costs: [
       { k: 'Concept module, 1,000-5,000 units at distributor prices', v: 'about $25 [VERIFY]' },
-      { k: 'Added cost on a watch that already has heart-rate, motion and temperature sensors', v: 'about $9 [VERIFY]' },
+      { k: 'Added cost on a watch that already has heart-rate, motion and temperature sensors (mainly the bioimpedance chip and electrodes)', v: 'about $9 [VERIFY]' },
       { k: 'Full bill of materials', v: 'Drawing sheet 1' },
     ],
     gtmTitle: 'Go-to-market',
     gtm: [
       { step: 'Prove it', text: 'Finish the hydration study and train model v1. Publish what we find, including what did not work.' },
       { step: 'Pilot', text: 'Put the prototype on endurance athletes and their coaches for a season. Pilot partner: [PILOT: e.g. a school athletics program].' },
-      { step: 'Approach', text: 'Take the pilot data to the health-sensor teams at watch makers. [VERIFY: which companies, and how we reach them]' },
+      { step: 'Approach', text: 'Take the pilot data to the health-sensor teams at watch makers. [CHECK: which companies, and how we reach them]' },
       { step: 'License', text: 'Sign a first license for one watch model.' },
     ],
     fundingTitle: 'What funding is for',

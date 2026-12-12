@@ -35,7 +35,7 @@ export const rows: CompetitorRow[] = [
     continuous: { v: 'no', t: 'Checked a few times a day, by eye.' },
     noExtraDevice: { v: 'yes', t: 'A printed chart.' },
     cost: { v: 'text', t: 'Free' },
-    accuracy: { v: 'partly', t: 'Rough and subjective. Food and supplements change the color. [VERIFY: cite][^urinecolor]' },
+    accuracy: { v: 'partly', t: 'Rough and subjective. Food and supplements change the color. [CHECK: confirm the source supports this][^urinecolor]' },
   },
   {
     name: 'Lab test',
@@ -46,17 +46,17 @@ export const rows: CompetitorRow[] = [
   },
   {
     name: 'Sweat patch (e.g. Gatorade Gx)',
-    continuous: { v: 'partly', t: '[VERIFY: during one workout, single use][^gatoradegx]' },
+    continuous: { v: 'partly', t: '[VERIFY: During one workout, single use.][^gatoradegx]' },
     noExtraDevice: { v: 'no', t: 'A patch plus a phone app.' },
     cost: { v: 'text', t: '[COST: price per patch, add source][^gatoradegx]' },
-    accuracy: { v: 'partly', t: '[VERIFY: estimates sweat loss and sodium, not body water directly][^gatoradegx]' },
+    accuracy: { v: 'partly', t: '[VERIFY: Estimates sweat loss and sodium, not body water directly.][^gatoradegx]' },
   },
   {
     name: 'Samsung Galaxy Watch BIA',
     continuous: { v: 'no', t: 'Spot checks you start by hand.[^samsungbia]' },
     noExtraDevice: { v: 'yes', t: 'If you already own the watch.' },
     cost: { v: 'text', t: 'Included with the watch' },
-    accuracy: { v: 'partly', t: '[VERIFY: built for body composition, not tracking a hydration trend][^samsungbia]' },
+    accuracy: { v: 'partly', t: '[VERIFY: Built for body composition, not for tracking a hydration trend.][^samsungbia]' },
   },
   {
     name: '{{PRODUCT_NAME}} (us)',
@@ -70,7 +70,7 @@ export const rows: CompetitorRow[] = [
 
 /** Products we know of but haven't put in the table yet. */
 export const alsoOnMarket: string[] = [
-  'Smart water bottles track what you drink, not how much water your body has lost. [VERIFY: cite one example]',
-  'Aura Strap: [VERIFY: what it measures and whether it is continuous][^aura]',
-  'TritonX: [VERIFY: what it measures and whether it is continuous][^tritonx]',
+  'Smart water bottles track what you drink, not how much water your body has lost. [CHECK: name one smart bottle and add its source]',
+  'Aura Strap: [DETAILS: what it measures and whether it is continuous][^aura]',
+  'TritonX: [DETAILS: what it measures and whether it is continuous][^tritonx]',
 ];
