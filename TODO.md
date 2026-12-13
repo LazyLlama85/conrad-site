@@ -9,12 +9,12 @@
 
 | What | Open |
 |---|---|
-| Names, brand and config | 4 |
+| Names, brand and config | 3 |
 | Hero (Elevator Pitch) | 0 |
 | The problem (Opportunity) | 4 |
 | How it works (Key Metrics) | 3 |
 | The model | 1 |
-| Testing & results (Validation) | 2 |
+| Testing & results (Validation) | 3 |
 | Safety | 0 |
 | Market | 5 |
 | Competition | 10 |
@@ -23,13 +23,13 @@
 | Roadmap | 6 |
 | References to find or verify | 10 |
 | Media slots still empty | 24 |
-| Data files not yet in `data/` | 6 |
+| Data files not yet in `data/` | 2 |
 | Innovation Video link | missing |
 
 ## Highest value first
 
 1. [ ] Paste the Innovation Video link into `videoUrl` in `site.config.ts` (captions uploaded on YouTube/Vimeo).
-2. [ ] Copy the CSV logs into `data/` (Mike_1.csv, Mike_2.csv, Mike_3.csv, Mike_One_Wrist.csv). Charts draw themselves.
+2. [x] Copy the CSV logs into `data/` (Mike_1.csv, Mike_2.csv, Mike_3.csv, Mike_One_Wrist.csv). Charts draw themselves.
 3. [ ] After Dec 20: add `data/study.csv` and write the study result in `content/site.ts → results.study.result`. Say it plainly even if the reading did not follow weight.
 4. [ ] Fill the hero photo, the model renders and the three drawing sheets (see MEDIA_SHOTLIST.md).
 5. [ ] Write the two stories (problem + team) and lock the names, tagline and logo.
@@ -40,8 +40,6 @@ _File: `site.config.ts`_
 
 - [ ] **TEAM_NAME**  
   `teamName`
-- [ ] **PRODUCT_NAME**  
-  `productName`
 - [ ] **DRAFT**: Know you are drying out before you feel it.  
   `tagline`
 - [ ] **EMAIL**: team contact address  
@@ -82,6 +80,8 @@ _File: `content/site.ts → model`_
 
 _File: `content/site.ts → results`_
 
+- [ ] **CHECK**: confirm the 5-minute wait happened before each log started (every file starts at 0 s and is flat within 5 s)  
+  `routine` · in: "Our routine: put the electrodes on, wait 5 minutes, record for {{data.recordLength}}, and average the last 30 seconds. … Readings drift in t…"
 - [ ] **RESULT**: 2-3 sentences once the study is done. How many people, average weight change, average reading change, and did the reading follow weight? Say it plainly even if it did not.  
   `study.result`
 - [ ] **NUMBER**: participants  
@@ -238,10 +238,12 @@ Numbers must match the Brief's reference list.
 ## Data files (data/)
 
 - [ ] `data/Resistor_100.csv` (optional; the text uses the logged 100 Ω value without it)
-- [ ] `data/Mike_1.csv`
-- [ ] `data/Mike_2.csv`
-- [ ] `data/Mike_3.csv`
-- [ ] `data/Mike_One_Wrist.csv`
+- [x] `data/Mike_1.csv`
+- [x] `data/Mike_2.csv`
+- [x] `data/Mike_3.csv`
+- [x] `data/Mike_One_Wrist.csv`
+- [x] `data/Mike_One_Wrist_2.csv`
+- [x] `data/Mike_One_Wrist_3.csv`
 - [ ] `data/study.csv`
 
 ## Media (content/media.ts)

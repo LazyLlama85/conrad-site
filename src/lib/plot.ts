@@ -112,12 +112,14 @@ export interface LinePlotOpts {
   yLabel: string;
   bands?: { x0: number; x1: number }[];
   hline?: { y: number; label: string };
+  /** Start the y-axis at 0, for charts that compare sizes ("about half"). */
+  yFromZero?: boolean;
 }
 
 export function linePlot(o: LinePlotOpts, size: Size): string {
   const xs = o.series.flatMap((s) => s.points.map((p) => p[0]));
   const ys = o.series.flatMap((s) => s.points.map((p) => p[1]));
-  const [y0, y1] = pad(Math.min(...ys), Math.max(...ys));
+  const [y0, y1] = pad(o.yFromZero ? Math.min(0, ...ys) : Math.min(...ys), Math.max(...ys));
   const x0 = Math.min(0, ...xs);
   const x1 = Math.max(...xs);
   const yt = niceTicks(y0, y1, 5);

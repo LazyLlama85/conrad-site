@@ -14,7 +14,8 @@
  *    **bold**                                     bold
  *
  *  Data tokens: data.resistor, data.run1, data.run2, data.run3, data.runMean,
- *  data.runSpread, data.oneWrist, data.source
+ *  data.runSpread, data.oneWrist, data.oneWristRuns, data.oneWristMean,
+ *  data.oneWristSpread, data.oneWristCount, data.recordLength, data.source
  *
  *  Voice: "we", short sentences, concrete verbs, numbers with units.
  *  No em dashes. Banned words are checked by `npm run check`.
@@ -157,11 +158,11 @@ export const copy = {
     title: 'What we have measured so far',
     lead: 'Every number here comes from our own logs. The charts are drawn from the raw CSV files, and the numbers in the text come from the same code, so they cannot disagree.',
     routine:
-      'Our routine: put the electrodes on, wait 5 minutes, record 60 seconds, and average the last 30 seconds. Readings drift in the first minutes while the electrode gel soaks into the skin, so we never use them.',
+      'Our routine: put the electrodes on, wait 5 minutes, record for {{data.recordLength}}, and average the last 30 seconds. [CHECK: confirm the 5-minute wait happened before each log started (every file starts at 0 s and is flat within 5 s)] Readings drift in the first minutes while the electrode gel soaks into the skin, so we never use them.',
     readouts: [
       { label: 'Accuracy check', value: '{{data.resistor}}', text: 'A 100 Ω reference resistor read {{data.resistor}}. The kit measures what it should.' },
       { label: 'Repeatability', value: '{{data.runSpread}}', text: 'Wrist to wrist, same person, 3 runs: {{data.run1}}, {{data.run2}} and {{data.run3}}. That is the spread between highest and lowest.' },
-      { label: 'One wrist', value: '{{data.oneWrist}}', text: 'Both electrodes on one wrist read {{data.oneWrist}}, and the trace stayed very steady.' },
+      { label: 'One wrist', value: '{{data.oneWristMean}}', text: 'Both electrodes on one wrist, same person, {{data.oneWristCount}} runs: {{data.oneWristRuns}}, a spread of {{data.oneWristSpread}}. The value above is their mean.' },
     ],
     chartRuns: {
       title: 'Three wrist-to-wrist runs, same person',

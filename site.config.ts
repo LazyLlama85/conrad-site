@@ -12,7 +12,7 @@ export const site = {
   // ── Names (not final yet) ────────────────────────────────────────────────
   // Used wherever the copy says {{TEAM_NAME}} / {{PRODUCT_NAME}} / {{TAGLINE}}.
   teamName: '[TEAM_NAME]',
-  productName: '[PRODUCT_NAME]',
+  productName: 'HydraSense',
   // One-line promise in plain words. The text after "DRAFT:" is a suggestion.
   tagline: '[DRAFT: Know you are drying out before you feel it.]',
 

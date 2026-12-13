@@ -4,7 +4,7 @@ import MediaSlot from '../MediaSlot.astro';
 import Chart from '../Chart.astro';
 import { copy } from '../../../content/site';
 import { tests } from '../../../content/tests';
-import { r } from '../../lib/text';
+import { r, url } from '../../lib/text';
 import { computeData, ohm, pct, type Measured } from '../../lib/stats';
 import { lttb } from '../../lib/csv';
 import { linePlot, dotPlot, scatterPlot, WIDE, MEDIUM, NARROW, type LineStyle } from '../../lib/plot';
@@ -14,8 +14,13 @@ import { DRAFT } from '../../lib/draft';
 const c = copy.results;
 const d = computeData();
 const styles: LineStyle[] = ['accent', 'ink', 'dash'];
-const toPts = (m: Measured, n = 420) => (m.series ? lttb(m.series.t, m.series.z, n) : []);
-const src = `${tests.instrument}. Routine: wait ${tests.routine.settleMin} min, record ${tests.routine.recordS} s, average the last ${tests.routine.averageLastS} s.`;
+const toPts = (m: Measured, n = 420) => {
+  if (!m.series) return [];
+  const keep = m.series.t.map((t, i) => i).filter((i) => m.series!.t[i] >= tests.chartFromS);
+  return lttb(keep.map((i) => m.series!.t[i]), keep.map((i) => m.series!.z[i]), n);
+};
+const startNote = `The first ${tests.chartFromS} s of each log, while the chip starts up, is not plotted. It is in the CSV.`;
+const src = `${tests.instrument}. Routine: wait ${tests.routine.settleMin} min, record ${computeData().tokens['data.recordLength']}, average the last ${tests.routine.averageLastS} s.`;
 const fmtS = (v: number) => `${v.toFixed(0)} s`;
 
 const summaryRow = (m: Measured) => [
@@ -56,6 +61,7 @@ const cmpOpts = (size: typeof WIDE) =>
       series: cmp.map((m, i) => ({ label: m === d.oneWrist ? 'One wrist' : `Wrist to wrist (${m.label})`, points: toPts(m, size === NARROW ? 220 : 360), style: i === 0 ? 'ink' : 'accent' })),
       xLabel: 'Time (s)',
       yLabel: 'BioZ (Ω)',
+      yFromZero: true,
     },
     size,
   );
@@ -111,13 +117,31 @@ const runFiles = d.runs.filter((m) => m.hasFile).map((m) => m.file);
         ))
       }
     </dl>
-    <p class="data-source mono" set:html={r('Numbers {{data.source}}.')} />
+    <p class="data-source mono">
+      <span set:html={r('Numbers {{data.source}}.')} />
+      {
+        d.files.length > 0 && (
+          <>
+            {' Raw logs: '}
+            {d.files.map((f, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={url(`data/${f}`)} download>
+                  {f}
+                </a>
+              </>
+            ))}
+            .
+          </>
+        )
+      }
+    </p>
 
     <div class="charts">
       <Chart
         id="runs"
         title={c.chartRuns.title}
-        note={c.chartRuns.note}
+        note={`${c.chartRuns.note} ${startNote}`}
         source={src}
         files={runFiles}
         wide={runsWide}
@@ -130,7 +154,7 @@ const runFiles = d.runs.filter((m) => m.hasFile).map((m) => m.file);
         <Chart
           id="compare"
           title={c.chartCompare.title}
-          note={c.chartCompare.note}
+          note={`${c.chartCompare.note} ${startNote}`}
           source={src}
           files={cmp.map((m) => m.file)}
           wide={cmpWide}

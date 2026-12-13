@@ -59,7 +59,7 @@ let todo = `# TODO before January 7, 2027
 `;
 let total = 0;
 const videoMissing = !site.videoUrl;
-const dataFiles = [tests.resistor.file, ...tests.runs.map((r) => r.file), tests.oneWrist.file, tests.study.file];
+const dataFiles = [tests.resistor.file, ...tests.runs.map((r) => r.file), tests.oneWrist.file, ...tests.oneWristRepeats.map((r) => r.file), tests.study.file];
 const dataDir = path.join(ROOT, 'data');
 const missingData = dataFiles.filter((f) => !fs.existsSync(path.join(dataDir, f)));
 const emptyMedia = media.filter((m) => !m.src && m.kind !== 'chart');

@@ -45,6 +45,8 @@ export interface DataSet {
   resistor: Measured;
   runs: Measured[];
   oneWrist: Measured;
+  /** oneWrist plus oneWristRepeats */
+  oneWristRuns: Measured[];
   spreadPct: number;
   runMean: number;
   anyRunCsv: boolean;
@@ -71,6 +73,7 @@ function readIfExists(file: string): string | null {
   return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
 }
 
+/** `logged` is the value from our notes; NaN when we only have the file. */
 function measure(label: string, file: string, logged: number, warnings: string[]): Measured {
   const text = readIfExists(file);
   let series: Series | null = null;
@@ -149,6 +152,17 @@ export function computeData(): DataSet {
   const resistor = measure('100 Ω resistor', tests.resistor.file, tests.resistor.loggedOhm, warnings);
   const runs = tests.runs.map((r) => measure(r.label, r.file, r.loggedOhm, warnings));
   const oneWrist = measure(tests.oneWrist.label, tests.oneWrist.file, tests.oneWrist.loggedOhm, warnings);
+  // Repeats have no logged value, so they count only once their file exists.
+  const oneWristRuns = [oneWrist, ...tests.oneWristRepeats.map((r) => measure(r.label, r.file, NaN, warnings)).filter((m) => m.hasFile && m.steady)];
+  const owVals = oneWristRuns.map((m) => m.value);
+  const owMean = owVals.reduce((a, b) => a + b, 0) / owVals.length;
+  const owSpread = ((Math.max(...owVals) - Math.min(...owVals)) / owMean) * 100;
+  const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  // Real log lengths (seconds) once the CSVs exist, so the method text matches the downloads.
+  const lengths = [...runs, ...oneWristRuns].filter((m) => m.series && m.series.t.length > 1).map((m) => m.series!.t[m.series!.t.length - 1]);
+  const recordLength = lengths.length
+    ? `${Math.round(Math.min(...lengths))} to ${Math.round(Math.max(...lengths))} seconds`
+    : `${tests.routine.recordS} seconds`;
   const vals = runs.map((r) => r.value);
   const runMean = vals.reduce((a, b) => a + b, 0) / vals.length;
   const spreadPct = ((Math.max(...vals) - Math.min(...vals)) / runMean) * 100;
@@ -166,10 +180,15 @@ export function computeData(): DataSet {
     'data.runMean': ohm(runMean),
     'data.runSpread': pct(spreadPct),
     'data.oneWrist': oneWrist.hasFile ? ohm(oneWrist.value) : `about ${ohm(oneWrist.value)}`,
+    'data.oneWristCount': String(oneWristRuns.length),
+    'data.oneWristRuns': list(oneWristRuns.map((m) => ohm(m.value))),
+    'data.oneWristMean': oneWrist.hasFile ? ohm(owMean) : `about ${ohm(owMean)}`,
+    'data.oneWristSpread': pct(owSpread),
+    'data.recordLength': recordLength,
     'data.source': allRunCsv ? 'computed from our CSV logs' : DRAFT ? 'from our test log (charts appear once the CSV files are added)' : 'from our test log',
   };
 
   if (warnings.length && !cache) for (const w of warnings) console.warn(`[data] ${w}`);
-  cache = { resistor, runs, oneWrist, spreadPct, runMean, anyRunCsv, allRunCsv, study, tokens, warnings, files };
+  cache = { resistor, runs, oneWrist, oneWristRuns, spreadPct, runMean, anyRunCsv, allRunCsv, study, tokens, warnings, files };
   return cache;
 }
