@@ -16,9 +16,8 @@ import { parseVideo } from '../lib/video';
 interface Props {
   title?: string;
   description?: string;
-  home?: boolean;
 }
-const { title, description, home = false } = Astro.props;
+const { title, description } = Astro.props;
 
 const product = plain(site.productName);
 const team = plain(site.teamName);
@@ -31,7 +30,9 @@ const video = parseVideo(site.videoUrl, site.captionLanguage);
 const c = site.colors;
 const themeVars = `--paper:${c.paper};--paper-deep:${c.paperDeep};--ink:${c.ink};--ink-muted:${c.inkMuted};--rule:${c.rule};--accent:${c.accent};--accent-soft:${c.accentSoft};--ph:${c.placeholder};--sans:${site.fonts.sans};--mono:${site.fonts.mono};`;
 const updated = new Date(`${site.lastUpdated}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-const navHref = (id: string) => (home ? `#${id}` : `${url('/')}#${id}`);
+// Active page: compare the first path segment after the deploy base.
+const here = Astro.url.pathname.replace(url('/'), '').split('/')[0];
+const isHere = (href: string) => href.split('/')[0] === here;
 ---
 <!doctype html>
 <html lang="en" style={themeVars}>
@@ -70,14 +71,14 @@ const navHref = (id: string) => (home ? `#${id}` : `${url('/')}#${id}`);
           }
           <span class="brand-name" set:html={r(site.productName)} />
         </a>
-        <nav class="site-nav" aria-label="Sections">
+        <nav class="site-nav" aria-label="Main">
           <ul>
             {copy.nav.map((n) => (
-              <li><a href={navHref(n.id)} data-nav={n.id}>{n.label}</a></li>
+              <li><a href={url(n.href)} aria-current={isHere(n.href) ? 'page' : undefined}>{n.label}</a></li>
             ))}
-            <li><a href={url('references/')}>References</a></li>
           </ul>
         </nav>
+        <a class="btn btn--solid btn--sm head-cta" href={url(copy.navCta.href)}>{copy.navCta.label}</a>
       </div>
     </header>
 
@@ -87,13 +88,21 @@ const navHref = (id: string) => (home ? `#${id}` : `${url('/')}#${id}`);
 
     <footer class="site-foot">
       <div class="wrap foot-in">
-        <p class="foot-line"><span set:html={r(site.teamName)} /> · {site.competition} · {site.category}</p>
-        <ul class="foot-links">
-          <li><a href={navHref('video')}>Innovation Video</a></li>
-          <li><a href={url('references/')}>References</a></li>
-          <li><a href={navHref('team')}>Contact</a></li>
-        </ul>
-        <p class="foot-meta mono">Last updated <time datetime={site.lastUpdated}>{updated}</time></p>
+        <div class="foot-brand">
+          <p class="foot-name" set:html={r(site.productName)} />
+          <p class="foot-blurb" set:html={r(copy.footerBlurb)} />
+        </div>
+        <nav class="foot-nav" aria-label="Footer">
+          <ul>
+            {copy.nav.map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
+            <li><a href={url('references/')}>References</a></li>
+            <li><a href={url(copy.navCta.href)}>Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="wrap foot-base">
+        <p><span set:html={r(site.teamName)} /> · {site.competition} entry, {site.category}</p>
+        <p>Last updated <time datetime={site.lastUpdated}>{updated}</time></p>
       </div>
     </footer>
 
@@ -119,25 +128,6 @@ const navHref = (id: string) => (home ? `#${id}` : `${url('/')}#${id}`);
       else if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target as HTMLVideoElement; e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }));
         loops.forEach((v) => io.observe(v));
-      }
-
-      // 3. Active section in the nav.
-      const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')].map((a) => [a.dataset.nav, a]));
-      if (links.size && 'IntersectionObserver' in window) {
-        const spy = new IntersectionObserver(
-          (es) => es.forEach((e) => {
-            if (!e.isIntersecting) return;
-            links.forEach((a) => a.removeAttribute('aria-current'));
-            const a = links.get(e.target.id);
-            if (a) {
-              a.setAttribute('aria-current', 'true');
-              const ul = a.closest('ul');
-              if (ul && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.offsetLeft - 24 });
-            }
-          }),
-          { rootMargin: '-45% 0px -50% 0px' },
-        );
-        links.forEach((_, id) => { const s = id && document.getElementById(id); if (s) spy.observe(s); });
       }
 
       // 4. Drawings open in a lightbox (plain link without JS). The dialog is

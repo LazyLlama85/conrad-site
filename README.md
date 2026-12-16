@@ -1,6 +1,6 @@
 # Conrad Challenge 2026-27 team website
 
-Our Innovation Stage website (Health & Nutrition). It is one static page plus `/references`,
+Our Innovation Stage website (Health & Nutrition). It is a small static site (Home, Technology, Validation, Business, Team, References),
 built with [Astro](https://astro.build) and plain CSS. No UI kit and no chart library: the
 charts are SVG drawn at build time from our CSV logs.
 
@@ -52,7 +52,8 @@ and its checks fail if draft notes ever reach the public HTML.
 | Add the video | `site.config.ts` → `videoUrl` | YouTube or Vimeo link, unlisted is fine. Upload captions on YouTube/Vimeo; the player opens with captions on. |
 | Hide from or show to search engines | `site.config.ts` → `noindex` | `true` adds `<meta name="robots" content="noindex">` and a robots.txt that disallows crawling. |
 | Change colors or fonts | `site.config.ts` → `colors`, `fonts` | One accent color. Keep text at 4.5:1 contrast on the paper color. |
-| Edit any text on the page | `content/site.ts` | Grouped by section, in page order. |
+| Edit any text on the site | `content/site.ts` | Grouped by section. `nav`, `pages` (page titles and leads) and `home` come first. |
+| Add, remove or reorder a section | `src/pages/*/index.astro` | One file per page: Home `index.astro`, `technology/`, `validation/`, `business/`, `team/`. Each just lists its sections from `src/components/sections/`. |
 | Team members, coach | `content/team.ts` | First names only. No personal emails, school address or social links. |
 | Roadmap | `content/roadmap.ts` | `status`: `done`, `now` or `next`. |
 | Competition table | `content/competition.ts` | Every claim about another product needs a citation. |
@@ -170,11 +171,13 @@ Placeholders are warnings, not errors, so the site builds while we fill it in.
 
 ## Design notes
 
-"Sports-science instrument": off-white paper, ink text, one teal signal color, IBM Plex Sans
-for text and IBM Plex Mono for data and units. Left-aligned, hairline rules, real numbers
-with units, charts styled as lab plots with axis labels and a source line. The only motion
-is the hero trace drawing in, and it's off for visitors who prefer reduced motion. There's
-a print stylesheet, so a judge can print the page cleanly.
+A product site in a few short pages, like a hardware company's: a home page that pitches in
+one screen (headline, video, three pillars, the facts so far), then one page each for the
+technology, the test data, the business and the team. White pages with light grey panels, ink
+text, one teal accent, a dark band for the problem. IBM Plex Sans for text and IBM Plex Mono for
+labels, data and units. Charts are drawn from the raw CSVs at build time, with axis labels and a
+source line. There's no animation beyond hover states, and a print stylesheet so a judge can
+print any page cleanly.
 
 Please keep it that way: no stock photos, no gradients or glassy cards, no emoji icons, no
 animated counters, no testimonials or logos we don't have.

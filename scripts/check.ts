@@ -80,7 +80,7 @@ for (const p of pages) {
 
   // Building notes must never reach the public build (they belong to `npm run dev` / build:draft).
   if (/<mark class="ph|class="ph-note"|class="ph-slot"/.test(html)) errors.push(`${rel}: draft notes in the public build (yellow highlights or shot notes). Build without --mode draft.`);
-  const leak = text.match(/[^\n]{0,40}(?:site\.config\.ts|content\/\w+\.ts|public\/media|in data\/|\.csv files? (?:are|is) in)[^\n]{0,40}/);
+  const leak = text.match(/[^\n]{0,40}(?:site\.config\.ts|content\/\w+\.ts|public\/media|in data\/|\.csv files? (?:are|is) in|[Ff]ind and cite|[Cc]heck the exact)[^\n]{0,40}/);
   if (leak) errors.push(`${rel}: building instructions visible on the page: "${leak[0].trim()}"`);
 
   for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {

@@ -1,0 +1,25 @@
+---
+/** Spec cards at the top of the Technology page. Values come from content/site.ts → techSpecs. */
+import { copy } from '../../../content/site';
+import { r } from '../../lib/text';
+const t = copy.techSpecs;
+---
+<section id="specs" class="sec sec--tight" aria-labelledby="specs-h">
+  <div class="wrap">
+    <div class="specs-head">
+      <h2 id="specs-h" class="h3" set:html={r(t.title)} />
+      <p class="muted" set:html={r(t.note)} />
+    </div>
+    <dl class="spec-cards">
+      {
+        t.specs.map((s) => (
+          <div class="spec-card">
+            <dt set:html={r(s.label)} />
+            <dd class="spec-v" set:html={r(s.value)} />
+            <dd class="spec-n" set:html={r(s.note)} />
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

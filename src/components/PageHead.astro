@@ -1,0 +1,15 @@
+---
+/** Title block at the top of an inner page (Technology, Validation, ...). */
+import { r } from '../lib/text';
+interface Props {
+  title: string;
+  lead?: string;
+}
+const { title, lead } = Astro.props;
+---
+<header class="page-head">
+  <div class="wrap">
+    <h1 set:html={r(title)} />
+    {lead && <p class="page-lead" set:html={r(lead)} />}
+  </div>
+</header>

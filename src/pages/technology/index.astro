@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import TechSpecs from '../../components/sections/TechSpecs.astro';
+import How from '../../components/sections/How.astro';
+import Model from '../../components/sections/Model.astro';
+import { copy } from '../../../content/site';
+import { plain } from '../../lib/text';
+const p = copy.pages.technology;
+---
+<Base title={plain(p.title)} description={plain(p.lead)}>
+  <PageHead title={p.title} lead={p.lead} />
+  <TechSpecs />
+  <How />
+  <Model />
+</Base>

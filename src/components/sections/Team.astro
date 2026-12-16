@@ -48,7 +48,7 @@ const emailReady = !hasPlaceholder(site.contactEmail) && site.contactEmail.inclu
       </li>
     </ul>
 
-    <p class="contact">
+    <p class="contact" id="contact">
       <span class="mono">{t.contactLabel}</span>
       {emailReady ? <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> : <span set:html={r(site.contactEmail)} />}
     </p>

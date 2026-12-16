@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Results from '../../components/sections/Results.astro';
+import Safety from '../../components/sections/Safety.astro';
+import { copy } from '../../../content/site';
+import { plain } from '../../lib/text';
+const p = copy.pages.validation;
+---
+<Base title={plain(p.title)} description={plain(p.lead)}>
+  <PageHead title={p.title} lead={p.lead} />
+  <Results />
+  <Safety />
+</Base>

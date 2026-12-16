@@ -53,11 +53,11 @@ export const site = {
   // ── Brand colors ─────────────────────────────────────────────────────────
   // One accent only. Check contrast (4.5:1 on paper) if you change it.
   colors: {
-    paper: '#F6F4EF', // page background
-    paperDeep: '#ECE8DF', // panels, table stripes
-    ink: '#15191C', // text
-    inkMuted: '#4B5359', // secondary text (7:1 on paper)
-    rule: '#D3CEC2', // hairlines and grid
+    paper: '#FFFFFF', // page background
+    paperDeep: '#F3F5F5', // panels, cards, table stripes
+    ink: '#14191C', // text
+    inkMuted: '#4E585E', // secondary text (7:1 on white, 6.6:1 on panels)
+    rule: '#E1E6E7', // hairlines
     accent: '#0F5F5A', // the signal color: links, our row, chart lead line
     accentSoft: '#DCEAE7', // tint of the accent for highlights
     placeholder: '#FFF0B3', // highlighter for unfinished content

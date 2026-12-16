@@ -1,47 +1,48 @@
 # Conrad website requirements → where the site answers them
 
 Source: the 2026-27 Conrad Challenge Student Guide, Innovation Stage website requirements and
-judging criteria (as summarized in our brief to ourselves). Section numbers below are the
-`0N` kickers on the page.
+judging criteria (as summarized in our brief to ourselves). Locations below are pages on the
+site: Home `/`, Technology `/technology/`, Validation `/validation/`, Business `/business/`,
+Team `/team/`, References `/references/`.
 
 ## 1. Required by the rules
 
 | Requirement | Where on the site | Status |
 |---|---|---|
-| Written for the general public | Plain-language copy throughout. "How it works" (03) explains the science in one sentence a 12-year-old understands. | Done |
-| Tells the team's story | Problem story (02), Team story (10) | Placeholder stories (`[STORY: …]`) |
-| Mission, vision, values | Team (10) | DRAFT text, team to finalize |
-| Model of the innovation, imagery showing its benefits | The model (04): CAD renders, prototype photos, 3 drawing sheets; every caption states a benefit | Slots ready, media to add |
-| Team brand: name, logo, colors, voice, design | `site.config.ts` (name, logo, colors, fonts), header, favicon, OG image | Names and logo not final |
-| Reachable by direct link | Static site, any host; deploy steps in README | Deploy once the repo exists |
+| Written for the general public | Plain-language copy throughout. Home "What is HydraSense" and Technology "How it works" explain the science in one sentence a 12-year-old understands. | Done |
+| Tells the team's story | Home: the problem band; Team: our story | Placeholder stories (`[STORY: …]`) |
+| Mission, vision, values | Team | DRAFT text, team to finalize |
+| Model of the innovation, imagery showing its benefits | Home hero prototype; Technology: CAD renders, prototype photos, 3 drawing sheets; every caption states a benefit | Slots ready, media to add |
+| Team brand: name, logo, colors, voice, design | `site.config.ts` (name, logo, colors, fonts), header, favicon, OG image | Team name and logo not final |
+| Reachable by direct link | Static site on GitHub Pages: https://lazyllama85.github.io/conrad-site/ | Done |
 | May hide from search engines | `noindex` switch in `site.config.ts` → meta tag + robots.txt | Done (on by default) |
-| References listed | `/references`, numbered to match the Brief; superscript citations link there | Numbers to match the Brief |
+| References listed | `/references/`, numbered to match the Brief; superscript citations link there | Numbers to match the Brief |
 
 ## 2. Judging criteria
 
 | Criterion (weight) | Judges' question | What answers it on the site |
 |---|---|---|
-| **Innovation (30%)** | Is it unique and impactful? | Hero datasheet; How it works (03): two modes, sensor table, "What is new, and how we protect it"; Competition (08): comparison table + "Our difference" |
-| **Storytelling & Professionalism (20%)** | Would an investor want to learn more? | Human story first in Problem (02); Innovation Video (01) high on the page; consistent brand; build checks for banned words, em dashes, broken links, alt text |
-| **Practicality (20%)** | Will it work? | Results (05): resistor check, repeatability, charts from raw CSVs with downloads, routine, study; "What we have not proven yet" box; Safety (06); real prototype photos and wiring diagram (04) |
-| **Marketing Strategy (20%)** | Does the team understand key markets? | Market (07): 3 customer types, early adopters highlighted, market size; Competition (08); Go-to-market steps (09) |
-| **Finances (10%)** | Costs and funding? | Business (09): licensing model, module cost ($25 / $9, VERIFY), what funding is for |
+| **Innovation (30%)** | Is it unique and impactful? | Home: three pillars and "At a glance"; Technology: spec cards, two modes, sensor table, "What is new, and how we protect it"; Business: comparison table + "Our difference" |
+| **Storytelling & Professionalism (20%)** | Would an investor want to learn more? | Home: video right under the hero, then the human problem story; consistent brand across pages; build checks for banned words, em dashes, broken links, alt text, leaked draft notes |
+| **Practicality (20%)** | Will it work? | Validation: resistor check, repeatability, charts from raw CSVs with downloads, routine, study, "What we have not proven yet", safety; Technology: prototype photos and wiring diagram |
+| **Marketing Strategy (20%)** | Does the team understand key markets? | Business: 3 customer types, early adopters highlighted, market size, competition, go-to-market steps |
+| **Finances (10%)** | Costs and funding? | Business: licensing model, module cost ($25 / $9, VERIFY), what funding is for |
 
 ## 3. The Brief's 10 sections, mirrored (not copied)
 
-| Brief section | Site section |
+| Brief section | Site location |
 |---|---|
-| 1. Elevator Pitch | Hero: name, one-line promise, two-sentence explanation, datasheet |
-| 2. Team | Team (10) |
-| 3. Opportunity | The problem (02) |
-| 4. Key Metrics (technology, what's proprietary, how it's protected) | How it works (03), incl. "What is new, and how we protect it" |
-| 5. Validation / Progress | Results (05), Roadmap (11) |
-| 6. Market | Market (07) |
-| 7. Competition | Competition (08) |
-| 8. Go-To-Market | Business (09) → Go-to-market |
-| 9. Business Model | Business (09) → licensing + module cost |
-| 10. Fundraising | Business (09) → What funding is for |
-| References | `/references` |
+| 1. Elevator Pitch | Home: name, one-line promise, short explanation, video, pillars, at a glance |
+| 2. Team | Team |
+| 3. Opportunity | Home: the problem band |
+| 4. Key Metrics (technology, what's proprietary, how it's protected) | Technology, incl. "What is new, and how we protect it" |
+| 5. Validation / Progress | Validation; Team → Roadmap |
+| 6. Market | Business → Market |
+| 7. Competition | Business → Competition |
+| 8. Go-To-Market | Business → Go-to-market |
+| 9. Business Model | Business → licensing + module cost |
+| 10. Fundraising | Business → What funding is for |
+| References | `/references/` |
 
 ## 4. Our own quality bar
 

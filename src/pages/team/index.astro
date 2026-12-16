@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Team from '../../components/sections/Team.astro';
+import Roadmap from '../../components/sections/Roadmap.astro';
+import { copy } from '../../../content/site';
+import { plain } from '../../lib/text';
+const p = copy.pages.team;
+---
+<Base title={plain(p.title)} description={plain(p.lead)}>
+  <PageHead title={p.title} lead={p.lead} />
+  <Team />
+  <Roadmap />
+</Base>

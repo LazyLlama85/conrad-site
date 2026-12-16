@@ -35,7 +35,8 @@ function walk(obj: unknown, at: string, out: Item[]) {
 
 const sections: [string, string, unknown][] = [
   ['Names, brand and config', 'site.config.ts', { teamName: site.teamName, productName: site.productName, tagline: site.tagline, contactEmail: site.contactEmail }],
-  ['Hero (Elevator Pitch)', 'content/site.ts → hero', copy.hero],
+  ['Home page (Elevator Pitch)', 'content/site.ts → hero + home', { hero: copy.hero, home: copy.home, footer: copy.footerBlurb, pages: copy.pages }],
+  ['Technology spec cards', 'content/site.ts → techSpecs', copy.techSpecs],
   ['The problem (Opportunity)', 'content/site.ts → problem', copy.problem],
   ['How it works (Key Metrics)', 'content/site.ts → how', copy.how],
   ['The model', 'content/site.ts → model', copy.model],

@@ -6,8 +6,8 @@
  *  The number shown is `n`. Set `n` to match the Brief's reference list,
  *  so the website and the Brief use the same numbers.
  *
- *  `verify`: a note for us. While it is set, the reference shows a yellow
- *  VERIFY tag and is listed in TODO.md. Delete the line once checked.
+ *  `verify`: a note for us. While it is set, the reference shows it in draft
+ *  mode (`npm run dev`, hidden on the public site) and is listed in TODO.md. Delete the line once checked.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 

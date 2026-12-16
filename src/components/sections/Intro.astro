@@ -1,0 +1,31 @@
+---
+/** Home: "What is HydraSense?", three pillars and the at-a-glance list. */
+import { copy } from '../../../content/site';
+import { r } from '../../lib/text';
+const h = copy.home;
+---
+<section id="what" class="sec" aria-labelledby="what-h">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="what-h" set:html={r(h.introTitle)} />
+      <p class="intro-p" set:html={r(h.intro)} />
+    </div>
+    <ol class="pillars">
+      {
+        h.pillars.map((p, i) => (
+          <li>
+            <span class="pillar-n" aria-hidden="true">{i + 1}</span>
+            <h3 set:html={r(p.title)} />
+            <p set:html={r(p.text)} />
+          </li>
+        ))
+      }
+    </ol>
+    <div class="facts-panel">
+      <h3 set:html={r(h.factsTitle)} />
+      <ul class="checks">
+        {h.facts.map((f) => <li set:html={r(f)} />)}
+      </ul>
+    </div>
+  </div>
+</section>

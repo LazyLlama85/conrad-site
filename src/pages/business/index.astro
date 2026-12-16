@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Market from '../../components/sections/Market.astro';
+import Competition from '../../components/sections/Competition.astro';
+import Business from '../../components/sections/Business.astro';
+import { copy } from '../../../content/site';
+import { plain } from '../../lib/text';
+const p = copy.pages.business;
+---
+<Base title={plain(p.title)} description={plain(p.lead)}>
+  <PageHead title={p.title} lead={p.lead} />
+  <Market />
+  <Competition />
+  <Business />
+</Base>

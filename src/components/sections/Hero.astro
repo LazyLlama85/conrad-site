@@ -1,61 +1,34 @@
 ---
+/**
+ * Home hero: product name, the promise, one paragraph, two buttons, the
+ * prototype photo. The spec cards live on the Technology page now.
+ */
 import MediaSlot from '../MediaSlot.astro';
 import { site } from '../../../site.config';
 import { copy } from '../../../content/site';
-import { r } from '../../lib/text';
-import { computeData } from '../../lib/stats';
-import { lttb } from '../../lib/csv';
-import { sparkline } from '../../lib/plot';
+import { r, url } from '../../lib/text';
 
 const h = copy.hero;
-const data = computeData();
-const lead = data.runs.find((x) => x.series && x.series.t.length > 2);
-const trace = lead?.series ? sparkline(lttb(lead.series.t, lead.series.z, 360)) : null;
-const duration = lead?.series ? Math.round(lead.series.t[lead.series.t.length - 1]) : 0;
+const title = r(site.tagline);
+const h1 = h.accent && title.includes(h.accent) ? title.replace(h.accent, `<span class="accent">${h.accent}</span>`) : title;
 ---
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="kicker kicker--plain">{site.competition} · {site.category}</p>
-      <h1 id="hero-h" set:html={r(site.productName)} />
-      <p class="hero-promise" set:html={r(site.tagline)} />
+      <p class="hero-eyebrow"><span set:html={r(site.productName)} /> · <span set:html={r(h.eyebrow)} /></p>
+      <h1 id="hero-h" set:html={h1} />
       {h.explain.map((p) => <p class="hero-explain" set:html={r(p)} />)}
       <div class="hero-cta">
         <a class="btn btn--solid" href="#video">
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
           {h.ctaVideo}
         </a>
-        <a class="btn" href="#results">{h.ctaData}</a>
+        <a class="btn" href={url('validation/')}>{h.ctaData}</a>
       </div>
       <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span set:html={r(h.status)} /></p>
     </div>
     <div class="hero-media">
-      <MediaSlot id="hero-prototype" eager sizes="(min-width: 960px) 46vw, 100vw" />
-    </div>
-  </div>
-  {
-    trace && lead && (
-      <div class="wrap hero-trace">
-        <p class="trace-label mono">
-          {lead.label} · wrist to wrist · BioZ (Ω) over {duration} s · raw trace
-        </p>
-        <Fragment set:html={trace} />
-      </div>
-    )
-  }
-  <div class="wrap">
-    <div class="sheet">
-      <p class="sheet-head"><span>{h.sheetTitle}</span><span set:html={r(h.sheetNote)} /></p>
-      <dl class="specs">
-      {
-        h.specs.map((s) => (
-          <div class="spec">
-            <dt set:html={r(s.label)} />
-            <dd set:html={r(s.value)} />
-          </div>
-        ))
-      }
-      </dl>
+      <MediaSlot id="hero-prototype" eager sizes="(min-width: 960px) 50vw, 100vw" />
     </div>
   </div>
 </section>

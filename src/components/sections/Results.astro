@@ -20,7 +20,8 @@ const toPts = (m: Measured, n = 420) => {
   return lttb(keep.map((i) => m.series!.t[i]), keep.map((i) => m.series!.z[i]), n);
 };
 const startNote = `The first ${tests.chartFromS} s of each log, while the chip starts up, is not plotted. It is in the CSV.`;
-const src = `${tests.instrument}. Routine: wait ${tests.routine.settleMin} min, record ${computeData().tokens['data.recordLength']}, average the last ${tests.routine.averageLastS} s.`;
+// The method is stated once above the readouts; each chart only names the kit and its files.
+const src = `${tests.instrument}.`;
 const fmtS = (v: number) => `${v.toFixed(0)} s`;
 
 const summaryRow = (m: Measured) => [

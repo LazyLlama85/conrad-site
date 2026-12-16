@@ -10,7 +10,8 @@
 | What | Open |
 |---|---|
 | Names, brand and config | 3 |
-| Hero (Elevator Pitch) | 0 |
+| Home page (Elevator Pitch) | 2 |
+| Technology spec cards | 0 |
 | The problem (Opportunity) | 4 |
 | How it works (Key Metrics) | 3 |
 | The model | 1 |
@@ -44,6 +45,15 @@ _File: `site.config.ts`_
   `tagline`
 - [ ] **EMAIL**: team contact address  
   `contactEmail`
+
+## Home page (Elevator Pitch)
+
+_File: `content/site.ts → hero + home`_
+
+- [ ] **VERIFY**: 1.5%  
+  `home.pillars[2].text` · in: "The watch is designed to alert you at about … drift from your own normal, so you can drink before it costs you."
+- [ ] **VERIFY**  
+  `home.facts[3]` · in: "About $9 of added hardware on a watch that already has heart-rate, motion and temperature sensors …"
 
 ## The problem (Opportunity)
 
@@ -80,7 +90,7 @@ _File: `content/site.ts → model`_
 
 _File: `content/site.ts → results`_
 
-- [ ] **CHECK**: confirm the 5-minute wait happened before each log started (every file starts at 0 s and is flat within 5 s)  
+- [ ] **CHECK**: confirm the 5-minute wait happened before each log started (every file starts at 0 s and is flat within 5 s)  
   `routine` · in: "Our routine: put the electrodes on, wait 5 minutes, record for {{data.recordLength}}, and average the last 30 seconds. … Readings drift in t…"
 - [ ] **RESULT**: 2-3 sentences once the study is done. How many people, average weight change, average reading change, and did the reading follow weight? Say it plainly even if it did not.  
   `study.result`

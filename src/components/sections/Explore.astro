@@ -1,0 +1,33 @@
+---
+/** Home: links into the inner pages, then the contact band. */
+import { copy } from '../../../content/site';
+import { r, url } from '../../lib/text';
+const h = copy.home;
+---
+<section id="explore" class="sec sec--alt" aria-labelledby="explore-h">
+  <div class="wrap">
+    <h2 id="explore-h" class="h2-sm" set:html={r(h.exploreTitle)} />
+    <ul class="explore">
+      {
+        h.explore.map((e) => (
+          <li>
+            <a href={url(e.href)}>
+              <span class="explore-label">{e.label}</span>
+              <span class="explore-text" set:html={r(e.text)} />
+              <span class="explore-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+<section class="cta-band" aria-labelledby="cta-h">
+  <div class="wrap cta-in">
+    <div>
+      <h2 id="cta-h" set:html={r(h.ctaTitle)} />
+      <p set:html={r(h.ctaText)} />
+    </div>
+    <a class="btn btn--solid" href={url(copy.navCta.href)}>{h.ctaButton}</a>
+  </div>
+</section>

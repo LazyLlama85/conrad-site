@@ -2,10 +2,10 @@
 import SectionHead from '../SectionHead.astro';
 import MediaSlot from '../MediaSlot.astro';
 import { copy } from '../../../content/site';
-import { r } from '../../lib/text';
+import { r, url } from '../../lib/text';
 const p = copy.problem;
 ---
-<section id="problem" class="sec" aria-labelledby="problem-h">
+<section id="problem" class="sec sec--dark" aria-labelledby="problem-h">
   <div class="wrap">
     <SectionHead id="problem" num="02" kicker={p.kicker} title={p.title} />
     <div class="split split--story">
@@ -20,13 +20,16 @@ const p = copy.problem;
     <ol class="facts">
       {
         p.facts.map((f) => (
-          <li>
-            <span class="fact-fig" set:html={r(f.figure)} />
+          <li class:list={{ 'fact--text': !f.figure }}>
+            {f.figure && <span class="fact-fig" set:html={r(f.figure)} />}
             <p set:html={r(f.text)} />
           </li>
         ))
       }
     </ol>
-    <p class="gap" set:html={r(p.gap)} />
+    <div class="callout">
+      <p set:html={r(p.gap)} />
+      <a class="btn btn--light" href={url('technology/')}>{p.gapCta}</a>
+    </div>
   </div>
 </section>

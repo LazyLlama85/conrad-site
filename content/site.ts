@@ -23,37 +23,78 @@
  */
 
 export const copy = {
+  /** Top navigation: one page each, plus the button on the right. */
   nav: [
-    { id: 'video', label: 'Video' },
-    { id: 'problem', label: 'Problem' },
-    { id: 'how', label: 'How it works' },
-    { id: 'model', label: 'Model' },
-    { id: 'results', label: 'Results' },
-    { id: 'safety', label: 'Safety' },
-    { id: 'market', label: 'Market' },
-    { id: 'competition', label: 'Competition' },
-    { id: 'business', label: 'Business' },
-    { id: 'team', label: 'Team' },
-    { id: 'roadmap', label: 'Roadmap' },
+    { href: 'technology/', label: 'Technology' },
+    { href: 'validation/', label: 'Validation' },
+    { href: 'business/', label: 'Business' },
+    { href: 'team/', label: 'Team' },
   ],
+  navCta: { href: 'team/#contact', label: 'Get in touch' },
+  footerBlurb: 'A hydration sensor for smartwatches that warns you before your body water runs low.',
+
+  /** Title block at the top of each inner page. */
+  pages: {
+    technology: { title: 'The technology', lead: 'How {{PRODUCT_NAME}} measures body water, and what is inside the module.' },
+    validation: { title: 'Validation', lead: 'What our bench tests show so far, how we keep testing on people safe, and what we have not proven yet.' },
+    business: { title: 'Business', lead: 'Who needs {{PRODUCT_NAME}} first, what already exists, and how we reach people through the companies that make watches.' },
+    team: { title: 'Our team', lead: 'Who we are, why we started, and where the project goes next.' },
+  },
+
+  // ── HOME (Brief: Elevator Pitch) ──────────────────────────────────────────
+  home: {
+    introTitle: 'What is {{PRODUCT_NAME}}?',
+    intro:
+      '{{PRODUCT_NAME}} is a hydration sensor built to fit inside a smartwatch. It sends a tiny, safe current through the body and measures how easily it flows. Water carries current, so as you lose water the reading rises. The watch compares every reading with your own baseline and warns you early, while there is still time to drink.',
+    pillars: [
+      { title: 'Measure', text: 'A one-minute Morning Check, hand to hand, sets your baseline. Four electrodes on the back of the watch keep reading all day.' },
+      { title: 'Correct', text: 'Skin temperature, heart rate, motion and sweat sensors filter out the things that fool a reading, like warm skin or movement.' },
+      { title: 'Warn', text: 'The watch is designed to alert you at about [VERIFY: 1.5%] drift from your own normal, so you can drink before it costs you.' },
+    ],
+    factsTitle: 'At a glance',
+    facts: [
+      'Fits inside a smartwatch as one module, with no extra processor',
+      'Test current starts at 8 µA and never goes above 96 µA',
+      'Bench prototype repeats within {{data.runSpread}} across three runs on the same person',
+      'About $9 of added hardware on a watch that already has heart-rate, motion and temperature sensors [VERIFY]',
+      'Hydration study with real participants under way, Dec 7-20, 2026',
+    ],
+    exploreTitle: 'Explore {{PRODUCT_NAME}}',
+    explore: [
+      { href: 'technology/', label: 'Technology', text: 'Two ways of measuring, six sensors, and the model that ties them together.' },
+      { href: 'validation/', label: 'Validation', text: 'Our bench data, every chart drawn from the raw logs, and the limits we have not solved yet.' },
+      { href: 'business/', label: 'Business', text: 'Who needs it first, how it compares with what exists, and how we license it.' },
+      { href: 'team/', label: 'Team', text: 'The people behind {{PRODUCT_NAME}}, our mission, and our roadmap.' },
+    ],
+    ctaTitle: 'Talk to the team',
+    ctaText: 'Questions about the sensor, the data or a pilot are welcome.',
+    ctaButton: 'Get in touch',
+  },
 
   // ── HERO (Brief: Elevator Pitch) ──────────────────────────────────────────
   hero: {
     explain: [
       '{{PRODUCT_NAME}} is a small sensor module for smartwatches. It reads how easily a tiny, safe current passes through your body, compares that with your own normal, and warns you when your body water starts to drop.',
     ],
+    eyebrow: 'Hydration sensing for smartwatches',
+    /** This part of the tagline is shown in the accent color, if the tagline contains it. */
+    accent: 'before you feel it.',
     status: 'Prototype stage. Bench tests done, hydration study under way (Dec 7-20, 2026).',
-    ctaVideo: 'Watch our video',
+    ctaVideo: 'Watch the video',
     ctaData: 'See our test data',
-    sheetTitle: 'Prototype at a glance',
-    sheetNote: 'bench data so far',
+  },
+
+  // ── TECHNOLOGY PAGE: spec cards at the top ───────────────────────────────
+  techSpecs: {
+    title: 'Prototype at a glance',
+    note: 'Bench data so far.',
     specs: [
-      { label: 'Sensing', value: 'bioimpedance, hand to hand + wrist' },
-      { label: 'Test current[^max30001g]', value: '8 µA start, 96 µA max' },
-      { label: 'Accuracy check, 100 Ω resistor', value: '{{data.resistor}}' },
-      { label: 'Run-to-run spread, 3 runs, same person', value: '{{data.runSpread}}' },
-      { label: 'Context sensors', value: 'skin temp, heart rate, motion, sweat' },
-      { label: 'Added processor', value: 'none, the model runs on the watch\'s own processor' },
+      { label: 'Sensing', value: 'Bioimpedance', note: 'Hand to hand once a day, and at the wrist all day' },
+      { label: 'Test current[^max30001g]', value: '8 to 96 µA', note: 'Starts at 8 µA and never goes above 96 µA' },
+      { label: 'Accuracy check', value: '{{data.resistor}}', note: 'Reading on a 100 Ω reference resistor' },
+      { label: 'Run-to-run spread', value: '{{data.runSpread}}', note: 'Three wrist-to-wrist runs, same person' },
+      { label: 'Context sensors', value: '4', note: 'Skin temperature, heart rate, motion and sweat' },
+      { label: 'Added processor', value: 'None', note: 'The model runs on the watch\'s own processor' },
     ],
   },
 
@@ -89,6 +130,7 @@ export const copy = {
         text: '[FACT: one number that shows how common this is for our customers, e.g. the share of athletes who start training already dehydrated. Add source.]',
       },
     ],
+    gapCta: 'See how it works',
     gap: 'The tools people use today are either easy and rough, like a urine color chart, or accurate and out of reach, like a lab test. We want an early warning on a device people already wear.',
   },
 
@@ -158,7 +200,7 @@ export const copy = {
     title: 'What we have measured so far',
     lead: 'Every number here comes from our own logs. The charts are drawn from the raw CSV files, and the numbers in the text come from the same code, so they cannot disagree.',
     routine:
-      'Our routine: put the electrodes on, wait 5 minutes, record for {{data.recordLength}}, and average the last 30 seconds. [CHECK: confirm the 5-minute wait happened before each log started (every file starts at 0 s and is flat within 5 s)] Readings drift in the first minutes while the electrode gel soaks into the skin, so we never use them.',
+      'Our routine: put the electrodes on, wait 5 minutes, record for {{data.recordLength}}, and average the last 30 seconds. [CHECK: confirm the 5-minute wait happened before each log started (every file starts at 0 s and is flat within 5 s)] Readings drift in the first minutes while the electrode gel soaks into the skin, so we never use them.',
     readouts: [
       { label: 'Accuracy check', value: '{{data.resistor}}', text: 'A 100 Ω reference resistor read {{data.resistor}}. The kit measures what it should.' },
       { label: 'Repeatability', value: '{{data.runSpread}}', text: 'Wrist to wrist, same person, 3 runs: {{data.run1}}, {{data.run2}} and {{data.run3}}. That is the spread between highest and lowest.' },
