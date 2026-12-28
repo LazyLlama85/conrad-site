@@ -48,7 +48,7 @@ Team `/team/`, References `/references/`.
 
 | Item | How it's met | Verified |
 |---|---|---|
-| Lighthouse 90+ on mobile, all four categories | Static HTML, inlined CSS, 2 preloaded fonts, lazy media | 100 / 100 / 100 / 100 with `noindex: false` (Dec 12, 2026). With `noindex: true`, SEO reads 63 **by design**, because Lighthouse scores "blocked from search" as an SEO failure. |
+| Lighthouse 90+ on mobile, all four categories | Static HTML, inlined CSS, system UI font plus one small preloaded web font (wordmark only), lazy media | 100 / 100 / 100 / 100 with `noindex: false` (Dec 12, 2026). With `noindex: true`, SEO reads 63 **by design**, because Lighthouse scores "blocked from search" as an SEO failure. |
 | No horizontal scroll at 360 px | Checked at 360, 768, 1440 | Yes |
 | Semantic HTML, alt text, focus states, AA contrast | Landmarks, headings, `figure`/`figcaption`, visible focus ring, palette at 7:1 | Lighthouse accessibility 100 |
 | Video captions on | `cc_load_policy=1` (YouTube), `texttrack` (Vimeo); upload the caption file | Needs the caption file on YouTube/Vimeo |

@@ -64,12 +64,15 @@ export const site = {
   },
 
   // ── Fonts ────────────────────────────────────────────────────────────────
-  // Files are self-hosted from @fontsource (see src/layouts/Base.astro).
-  // To switch fonts, install the @fontsource package and change both places.
+  // Like most product sites (WiFind included), text uses each device's own UI font:
+  // San Francisco on Apple, Segoe UI on Windows, Roboto on Android. Nothing to download.
+  // Only the wordmark uses a web font, Poppins, self-hosted from @fontsource
+  // (see src/layouts/Base.astro). To switch it, install the package and change both places.
   fonts: {
-    sans: "'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
-    mono: "'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace",
+    sans: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    display: "'Poppins', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   },
+
 };
 
 export type SiteConfig = typeof site;

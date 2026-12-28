@@ -174,8 +174,10 @@ Placeholders are warnings, not errors, so the site builds while we fill it in.
 A product site in a few short pages, like a hardware company's: a home page that pitches in
 one screen (headline, video, three pillars, the facts so far), then one page each for the
 technology, the test data, the business and the team. White pages with light grey panels, ink
-text, one teal accent, a dark band for the problem. IBM Plex Sans for text and IBM Plex Mono for
-labels, data and units. Charts are drawn from the raw CSVs at build time, with axis labels and a
+text, one teal accent, a dark band for the problem. Like most product sites, text uses each
+device's own UI font (San Francisco on Apple, Segoe UI on Windows, Roboto on Android), bold
+headings, sentence case labels and no monospace or all-caps type. Only the HydraSense wordmark
+uses a web font, Poppins. Charts are drawn from the raw CSVs at build time, with axis labels and a
 source line. There's no animation beyond hover states, and a print stylesheet so a judge can
 print any page cleanly.
 

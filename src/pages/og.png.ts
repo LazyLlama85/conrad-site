@@ -36,11 +36,11 @@ export const GET: APIRoute = async () => {
   <rect width="1200" height="630" fill="${c.paper}"/>
   <g stroke="${c.rule}" stroke-width="1">${Array.from({ length: 11 }, (_, i) => `<line x1="${80 + i * 104}" y1="40" x2="${80 + i * 104}" y2="590"/>`).join('')}</g>
   <rect x="0" y="0" width="1200" height="10" fill="${c.accent}"/>
-  <text x="80" y="${site.logo ? 160 : 110}" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="22" letter-spacing="2" fill="${c.inkMuted}">${esc(`${site.competition} · ${site.category}`.toUpperCase())}</text>
-  <text x="76" y="${site.logo ? 250 : 210}" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif" font-weight="600" font-size="84" fill="${c.ink}">${esc(product)}</text>
-  ${tagline.map((l, i) => `<text x="80" y="${(site.logo ? 310 : 275) + i * 46}" font-family="IBM Plex Sans, DejaVu Sans, Arial, sans-serif" font-size="38" fill="${c.ink}">${esc(l)}</text>`).join('')}
+  <text x="80" y="${site.logo ? 160 : 110}" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="24" fill="${c.inkMuted}">${esc(`${site.competition} · ${site.category}`)}</text>
+  <text x="76" y="${site.logo ? 250 : 210}" font-family="Poppins, Helvetica, Arial, DejaVu Sans, sans-serif" font-weight="600" font-size="84" fill="${c.ink}">${esc(product)}</text>
+  ${tagline.map((l, i) => `<text x="80" y="${(site.logo ? 310 : 275) + i * 46}" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="38" fill="${c.ink}">${esc(l)}</text>`).join('')}
   <path d="${trace}" fill="none" stroke="${c.accent}" stroke-width="4" stroke-linejoin="round"/>
-  <text x="80" y="580" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="22" fill="${c.inkMuted}">${esc(team)}</text>
+  <text x="80" y="580" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22" fill="${c.inkMuted}">${esc(team)}</text>
 </svg>`;
   let img = sharp(Buffer.from(svg));
   if (site.logo) {
