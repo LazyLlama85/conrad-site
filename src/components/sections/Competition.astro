@@ -6,6 +6,14 @@ import { r } from '../../lib/text';
 const c = copy.competition;
 const keys = Object.keys(columns) as (keyof typeof columns)[];
 const markText: Record<Cell['v'], string> = { yes: 'Yes', no: 'No', partly: 'Partly', unproven: 'Not proven', text: '' };
+// Small status icons drawn in the text color (decorative: the word next to each says the same).
+const markIcon: Record<Cell['v'], string> = {
+  yes: '<path d="M4 8.5l2.6 2.6L12 5.5" />',
+  no: '<path d="M5 8h6" />',
+  partly: '<circle cx="8" cy="8" r="5" /><path d="M8 3a5 5 0 0 1 0 10z" fill="currentColor" stroke="none" />',
+  unproven: '<circle cx="8" cy="8" r="5" stroke-dasharray="2.2 2" />',
+  text: '',
+};
 ---
 <section id="competition" class="sec" aria-labelledby="competition-h">
   <div class="wrap">
@@ -29,7 +37,10 @@ const markText: Record<Cell['v'], string> = { yes: 'Yes', no: 'No', partly: 'Par
                     <td>
                       {cell.v !== 'text' && (
                         <>
-                          <span class={`mark mark--${cell.v}`}>{markText[cell.v]}</span>
+                          <span class={`mark mark--${cell.v}`}>
+                            <svg class="mark-i" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" set:html={markIcon[cell.v]} />
+                            {markText[cell.v]}
+                          </span>
                           <span class="vh">: </span>
                         </>
                       )}
