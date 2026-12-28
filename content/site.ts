@@ -59,6 +59,10 @@ export const copy = {
       'About $9 of added hardware on a watch that already has heart-rate, motion and temperature sensors [VERIFY]',
       'Hydration study with real participants under way, Dec 7-20, 2026',
     ],
+    // The small bar chart beside "At a glance": the three wrist-to-wrist runs, from the same CSVs as the Validation page.
+    chartTitle: 'Same person, three runs',
+    chartNote: 'The steady reading of each run, measured from 0 Ω. Highest and lowest are {{data.runSpread}} apart.',
+    chartLink: 'See all our test data',
     exploreTitle: 'Explore {{PRODUCT_NAME}}',
     explore: [
       { href: 'technology/', label: 'Technology', text: 'Two ways of measuring, six sensors, and the model that ties them together.' },

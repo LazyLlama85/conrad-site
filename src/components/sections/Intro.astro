@@ -1,8 +1,17 @@
 ---
-/** Home: "What is HydraSense?", three pillars and the at-a-glance list. */
+/** Home: "What is HydraSense?", three pillars, and the at-a-glance list beside one real chart. */
 import { copy } from '../../../content/site';
-import { r } from '../../lib/text';
+import { tests } from '../../../content/tests';
+import { r, plain, url } from '../../lib/text';
+import { computeData, ohm } from '../../lib/stats';
 const h = copy.home;
+
+// The three wrist-to-wrist runs as bars of their steady values, from the same CSVs as the
+// Validation page. Bars start at 0, so near-equal lengths show how closely the runs agree.
+const d = computeData();
+const runs = d.runs.filter((m) => m.hasFile && Number.isFinite(m.value));
+const top = Math.max(...runs.map((m) => m.value));
+const hasChart = runs.length > 1 && top > 0;
 ---
 <section id="what" class="sec" aria-labelledby="what-h">
   <div class="wrap">
@@ -21,11 +30,46 @@ const h = copy.home;
         ))
       }
     </ol>
-    <div class="facts-panel">
-      <h3 set:html={r(h.factsTitle)} />
-      <ul class="checks">
-        {h.facts.map((f) => <li set:html={r(f)} />)}
-      </ul>
+    <div class:list={['facts-panel', { 'facts-panel--chart': hasChart }]}>
+      <div class="facts-list">
+        <h3 set:html={r(h.factsTitle)} />
+        <ul class="checks">
+          {h.facts.map((f) => <li set:html={r(f)} />)}
+        </ul>
+      </div>
+      {
+        hasChart && (
+          <div class="facts-chart">
+            <figure class="runbars">
+              <figcaption class="chart-title">{plain(h.chartTitle)}</figcaption>
+              <ul class="runbars-list">
+                {runs.map((m) => (
+                  <li>
+                    <span class="runbars-k">{m.label}</span>
+                    <span class="runbars-track" aria-hidden="true">
+                      <span class="runbars-fill" style={`width:${((m.value / top) * 100).toFixed(2)}%`} />
+                    </span>
+                    <span class="runbars-v">{ohm(m.value)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="chart-note">{plain(h.chartNote)}</p>
+              <p class="chart-src">
+                <span>Source:</span> {tests.instrument}.{' '}
+                {runs.map((m, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={url(`data/${m.file}`)} download>{m.file}</a>
+                  </>
+                ))}
+              </p>
+            </figure>
+            <a class="facts-link" href={url('validation/')}>
+              {h.chartLink} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        )
+      }
     </div>
   </div>
 </section>

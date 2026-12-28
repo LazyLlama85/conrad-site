@@ -172,7 +172,7 @@ Placeholders are warnings, not errors, so the site builds while we fill it in.
 ## Design notes
 
 A product site in a few short pages, like a hardware company's: a home page that pitches in
-one screen (headline, video, three pillars, the facts so far), then one page each for the
+one screen (headline, video, three pillars, the facts so far beside one real chart of our repeat runs), then one page each for the
 technology, the test data, the business and the team. White pages with light grey panels, ink
 text, one teal accent, a dark band for the problem. Like most product sites, text uses each
 device's own UI font (San Francisco on Apple, Segoe UI on Windows, Roboto on Android), bold
