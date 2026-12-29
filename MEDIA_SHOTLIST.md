@@ -34,7 +34,7 @@ Progress: **0 of 25** slots filled.
 
 | Done | Slot id | Where | Export size | What to shoot |
 |---|---|---|---|---|
-|   | `diagram-current-paths` | How it works | 2000×1125 (16/9) | Flat diagram on the paper background (#F6F4EF), ink lines, teal (#0F5F5A) for the current path. Left: Morning Check, current from one hand to the other across the body. Right: All-day tracking, current between the four back electrodes at the wrist. Label sensors in IBM Plex Mono. Export SVG or PNG. |
+|   | `diagram-current-paths` | How it works | 2000×1125 (16/9) | Flat diagram on the paper background (#F6F4EF), ink lines, blue (#096F99) for the current path. Left: Morning Check, current from one hand to the other across the body. Right: All-day tracking, current between the four back electrodes at the wrist. Label sensors in IBM Plex Mono. Export SVG or PNG. |
 |   | `morning-check` | How it works, Morning Check panel | 1600×1200 (4/3) | Close-up: index finger and thumb of the right hand touching the two finger electrodes on the watch (or the prototype electrodes) worn on the left wrist. Plain background, daylight. |
 |   | `all-day` | How it works, All-day tracking panel | 1600×1200 (4/3) | Wrist with the prototype electrodes (or watch-form prototype) during light activity, e.g. tying a shoe or holding a bottle. Shows that it is worn, not held. |
 

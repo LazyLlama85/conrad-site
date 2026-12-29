@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   Brand: a clean product site. White page, light grey panels, one teal accent,
+   Brand: a clean product site. White page, light grey panels, one blue accent (the logo's),
    a grotesk for text and a monospace for data and small labels. Colors and font
    stacks come from site.config.ts (CSS variables on <html>).
    ───────────────────────────────────────────────────────────────────────────── */
@@ -11,8 +11,8 @@
   --ink: #15191c;
   --ink-muted: #4b5359;
   --rule: #d3cec2;
-  --accent: #0f5f5a;
-  --accent-soft: #dceae7;
+  --accent: #096f99;
+  --accent-soft: #e0f2fa;
   --ph: #fff0b3;
   --ph-ink: #5f4e00;
   --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -736,13 +736,13 @@ main {
 }
 .sec--dark .kicker {
   background: rgb(255 255 255 / 0.1);
-  color: #9fd6cf;
+  color: #7dd3fc;
 }
 .sec--dark a:not(.btn) {
-  color: #9fd6cf;
+  color: #7dd3fc;
 }
 .sec--dark :focus-visible {
-  outline-color: #9fd6cf;
+  outline-color: #7dd3fc;
 }
 .sec--dark .ph-slot--public {
   background: rgb(255 255 255 / 0.07);
@@ -759,7 +759,7 @@ main {
   line-height: 1.5;
 }
 .sec--dark .story {
-  border-left-color: #9fd6cf;
+  border-left-color: #7dd3fc;
 }
 .story-by {
   font-size: 0.875rem;
@@ -799,7 +799,7 @@ main {
   border-bottom: 1px dashed var(--rule);
 }
 .sec--dark .fact-fig {
-  color: #9fd6cf;
+  color: #7dd3fc;
 }
 .facts p {
   margin: 0;
@@ -1989,7 +1989,7 @@ tbody th {
   height: 22px;
   border-radius: 50%;
   background: var(--accent-soft)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230f5f5a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23096f99' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center / 14px no-repeat;
 }
 
@@ -2054,7 +2054,7 @@ tbody th {
 }
 .cta-band p {
   margin: 0;
-  color: #d8ebe8;
+  color: #e6f4fa; /* 5:1 on the accent */
 }
 .cta-band .btn {
   background: #fff;
