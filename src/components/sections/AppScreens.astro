@@ -1,0 +1,48 @@
+---
+/**
+ * Home: "The HydraSense App". Nine watch screens in a grid (3 across on desktop,
+ * 2 on tablet, a swipeable row on phones). Each opens larger in the site's
+ * lightbox; without JS the link opens the image itself.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import SectionHead from '../SectionHead.astro';
+import { app } from '../../../content/app';
+import { r, plain, url } from '../../lib/text';
+
+// Only screens whose image is in public/assets/app/ are shown, so a missing file never renders a broken image.
+const dir = path.resolve('public/assets/app');
+const size = (file: string): [number, number] | null => {
+  try {
+    const b = fs.readFileSync(path.join(dir, file));
+    // PNG: width and height sit at bytes 16-23 of the IHDR chunk.
+    if (b.toString('ascii', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
+    return null;
+  } catch {
+    return null;
+  }
+};
+const screens = app.screens.map((s) => ({ ...s, wh: size(s.file) })).filter((s) => s.wh);
+---
+{
+  screens.length > 0 && (
+    <section id="app" class="sec sec--alt" aria-labelledby="app-h">
+      <div class="wrap">
+        <SectionHead id="app" kicker={app.kicker} title={app.title} lead={app.lead} />
+        <ul class="app-grid" aria-label="App screens">
+          {screens.map((s) => (
+            <li class="app-item">
+              <figure class="app-shot">
+                <a class="app-zoom" href={url(`assets/app/${s.file}`)} data-lightbox data-caption={plain(s.caption)}>
+                  <img src={url(`assets/app/${s.file}`)} alt={s.alt} width={s.wh![0] / 2} height={s.wh![1] / 2} loading="lazy" decoding="async" />
+                </a>
+                <figcaption set:html={r(s.caption)} />
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <p class="app-note" set:html={r(app.note)} />
+      </div>
+    </section>
+  )
+}

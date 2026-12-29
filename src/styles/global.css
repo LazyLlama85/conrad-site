@@ -280,9 +280,9 @@ h1 .tbd {
   }
 }
 @media (max-width: 420px) {
-  /* keep all four links on screen on small phones */
+  /* keep all five links on screen on small phones */
   .site-nav a {
-    padding: 8px 9px;
+    padding: 8px 6px;
     font-size: 0.875rem;
   }
 }
@@ -2110,6 +2110,84 @@ tbody th {
 .spec-n {
   margin-top: var(--s2) !important;
   font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+/* ── The HydraSense App (home) ──────────────────────────────────────────── */
+/* Phones: a swipeable row. Tablet: 2 across. Desktop: 3 across. */
+.app-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--s3);
+  display: flex;
+  gap: var(--s4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  /* let the row run to the screen edge, but start in line with the text */
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+}
+.app-item {
+  flex: 0 0 min(76%, 300px);
+  scroll-snap-align: start;
+}
+@media (min-width: 600px) {
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s5);
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+}
+@media (min-width: 960px) {
+  .app-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.app-shot {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.app-zoom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: var(--s5);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--paper);
+  cursor: zoom-in;
+  transition: border-color 0.15s ease;
+}
+.app-zoom:hover {
+  border-color: var(--ink-muted);
+}
+.app-zoom:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.app-zoom img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.app-shot figcaption {
+  margin-top: var(--s3);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.app-note {
+  margin: var(--s5) 0 0;
+  font-size: 0.875rem;
   color: var(--ink-muted);
 }
 

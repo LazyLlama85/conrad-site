@@ -15,7 +15,8 @@
     "preview:draft": "astro build --mode draft && astro preview",
     "start": "astro dev",
     "docs": "node scripts/gen-docs.ts",
-    "check": "node scripts/check.ts"
+    "check": "node scripts/check.ts",
+    "app-screens": "node scripts/app-screens.ts"
   },
   "engines": {
     "node": ">=22.23.4"

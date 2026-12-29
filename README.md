@@ -59,6 +59,7 @@ and its checks fail if draft notes ever reach the public HTML.
 | Competition table | `content/competition.ts` | Every claim about another product needs a citation. |
 | References | `content/references.ts` | Set `n` to match the Brief's numbers. |
 | Photos, renders, drawings, loops | `content/media.ts` + files in `src/assets/media/` | See below. |
+| App screens (home page) | `content/app.ts` + images in `public/assets/app/` | Captions and alt text in `content/app.ts`. `npm run app-screens` remakes the nine images from the Stitch export in `design/` (kept for reference, not published). |
 | Test data and charts | `data/*.csv` + `content/tests.ts` | See below. |
 | Update the "last updated" date | `site.config.ts` → `lastUpdated` | |
 
