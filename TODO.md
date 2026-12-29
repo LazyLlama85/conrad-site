@@ -23,7 +23,7 @@
 | Team | 18 |
 | Roadmap | 6 |
 | References to find or verify | 10 |
-| Media slots still empty | 24 |
+| Media slots still empty | 15 |
 | Data files not yet in `data/` | 2 |
 | Innovation Video link | missing |
 
@@ -256,19 +256,10 @@ Numbers must match the Brief's reference list.
 
 ## Media (content/media.ts)
 
-24 slots still show a placeholder. The full brief for each is in MEDIA_SHOTLIST.md.
+15 slots still show a placeholder. The full brief for each is in MEDIA_SHOTLIST.md.
 
 - [ ] `hero-prototype` (Hero: the real prototype)
-- [ ] `video-poster` (Video poster frame)
 - [ ] `story-photo` (Story photo)
-- [ ] `diagram-current-paths` (Diagram: the two current paths)
-- [ ] `morning-check` (Morning Check in use)
-- [ ] `all-day` (All-day tracking in use)
-- [ ] `render-exploded` (Render: labelled exploded watch)
-- [ ] `render-module` (Render: module detail)
-- [ ] `render-cross-section` (Render: cross-section)
-- [ ] `render-back` (Render: back of the watch)
-- [ ] `render-finger-electrodes` (Render: finger electrodes on the case)
 - [ ] `prototype-breadboard` (Photo: breadboard prototype)
 - [ ] `wiring-diagram` (Breadboard wiring diagram)
 - [ ] `drawing-assembly` (Drawing sheet 1: assembly + BOM)
