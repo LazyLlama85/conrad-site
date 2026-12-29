@@ -54,7 +54,7 @@ and its checks fail if draft notes ever reach the public HTML.
 | Change colors or fonts | `site.config.ts` → `colors`, `fonts` | One accent color. Keep text at 4.5:1 contrast on the paper color. |
 | Edit any text on the site | `content/site.ts` | Grouped by section. `nav`, `pages` (page titles and leads) and `home` come first. |
 | Add, remove or reorder a section | `src/pages/*/index.astro` | One file per page: Home `index.astro`, `technology/`, `validation/`, `business/`, `team/`. Each just lists its sections from `src/components/sections/`. |
-| Team members, coach | `content/team.ts` | First names only. No personal emails, school address or social links. |
+| Team members, coach | `content/team.ts` | First names only. No personal emails, school address or social links. The coach card is hidden while `showCoach` is false. |
 | Roadmap | `content/roadmap.ts` | `status`: `done`, `now` or `next`. |
 | Competition table | `content/competition.ts` | Every claim about another product needs a citation. |
 | References | `content/references.ts` | Set `n` to match the Brief's numbers. |

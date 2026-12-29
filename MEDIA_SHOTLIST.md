@@ -10,7 +10,7 @@
 no faces of minors unless every parent agreed to public use, no logos we don't own.
 Video loops: silent, under 5 MB, 6-10 s. Renders and drawings: light background so labels read.
 
-Progress: **14 of 26** slots filled.
+Progress: **15 of 25** slots filled.
 
 ## Hero
 
@@ -72,11 +72,10 @@ Progress: **14 of 26** slots filled.
 | Done | Slot id | Where | Export size | What to shoot |
 |---|---|---|---|---|
 |   | `team-photo` | Team | 2000×1125 (16/9) | The team at the bench with the prototype, working (not posing in a row). Daylight. Check every parent is fine with it being public. |
-|   | `member-1` | Team, member card | 800×1000 (4/5) | Head-and-shoulders, plain wall, daylight, same framing for everyone. Or a hands-at-work photo if a teammate prefers not to show their face. |
+| x | `member-1` | Team, member card | 800×1000 (4/5) | Head-and-shoulders, plain wall, daylight, same framing for everyone. Or a hands-at-work photo if a teammate prefers not to show their face. |
 |   | `member-2` | Team, member card | 800×1000 (4/5) | Same framing as member-1. |
 |   | `member-3` | Team, member card | 800×1000 (4/5) | Same framing as member-1. |
 |   | `member-4` | Team, member card | 800×1000 (4/5) | Same framing as member-1. |
-|   | `coach` | Team, coach card | 800×1000 (4/5) | Same framing as the member photos. |
 
 ## Charts (no shooting needed)
 

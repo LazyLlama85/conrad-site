@@ -7,9 +7,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { site } from '../site.config.ts';
 import { copy } from '../content/site.ts';
-import { media } from '../content/media.ts';
+import { media as allMedia } from '../content/media.ts';
+
+// A hidden coach card has nothing to fill in, so leave its photo off the lists.
+const media = allMedia.filter((m) => showCoach || m.id !== 'coach');
 import { references } from '../content/references.ts';
-import { members, coach } from '../content/team.ts';
+import { members, coach, showCoach } from '../content/team.ts';
 import { roadmap } from '../content/roadmap.ts';
 import { rows, alsoOnMarket } from '../content/competition.ts';
 import { tests } from '../content/tests.ts';
@@ -45,7 +48,7 @@ const sections: [string, string, unknown][] = [
   ['Market', 'content/site.ts → market', copy.market],
   ['Competition', 'content/competition.ts', { rows, alsoOnMarket }],
   ['Business model, go-to-market, funding', 'content/site.ts → business', copy.business],
-  ['Team', 'content/site.ts → team + content/team.ts', { story: copy.team, members, coach }],
+  ['Team', 'content/site.ts → team + content/team.ts', { story: copy.team, members, ...(showCoach ? { coach } : {}) }],
   ['Roadmap', 'content/roadmap.ts', roadmap],
 ];
 

@@ -20,10 +20,10 @@
 | Market | 5 |
 | Competition | 10 |
 | Business model, go-to-market, funding | 10 |
-| Team | 18 |
+| Team | 13 |
 | Roadmap | 6 |
 | References to find or verify | 10 |
-| Media slots still empty | 11 |
+| Media slots still empty | 9 |
 | Data files not yet in `data/` | 2 |
 | Innovation Video link | missing |
 
@@ -166,12 +166,6 @@ _File: `content/site.ts → team + content/team.ts`_
 - [ ] **DRAFT**: Show the data. Say what we have not proven. Test safely. Build for real people.  
   `story.mvv[2].v`
 - [ ] **FIRST NAME**  
-  `members[0].firstName`
-- [ ] **ROLE**: e.g. Hardware lead  
-  `members[0].role`
-- [ ] **BUILT**: one line, e.g. "Wired the MAX30001G kit and ran the resistor test."  
-  `members[0].built`
-- [ ] **FIRST NAME**  
   `members[1].firstName`
 - [ ] **ROLE**: e.g. Data and model  
   `members[1].role`
@@ -189,10 +183,6 @@ _File: `content/site.ts → team + content/team.ts`_
   `members[3].role`
 - [ ] **BUILT**: one line, e.g. "Built the Lean Canvas and ran the hydration study sign-ups."  
   `members[3].built`
-- [ ] **COACH**: name as they want it shown, e.g. "Ms. Lee"  
-  `coach.name`
-- [ ] **COACH NOTE**: one line on how they support the team, e.g. supervises every test session  
-  `coach.note`
 
 ## Roadmap
 
@@ -249,7 +239,7 @@ Numbers must match the Brief's reference list.
 
 ## Media (content/media.ts)
 
-11 slots still show a placeholder. The full brief for each is in MEDIA_SHOTLIST.md.
+9 slots still show a placeholder. The full brief for each is in MEDIA_SHOTLIST.md.
 
 - [ ] `hero-prototype` (Hero: the real prototype)
 - [ ] `story-photo` (Story photo)
@@ -257,11 +247,9 @@ Numbers must match the Brief's reference list.
 - [ ] `test-electrodes` (Photo: electrode placement)
 - [ ] `safety-setup` (Photo: supervised test session)
 - [ ] `team-photo` (Team photo)
-- [ ] `member-1` (Member photo 1)
 - [ ] `member-2` (Member photo 2)
 - [ ] `member-3` (Member photo 3)
 - [ ] `member-4` (Member photo 4)
-- [ ] `coach` (Coach photo)
 
 ## Before you submit
 
