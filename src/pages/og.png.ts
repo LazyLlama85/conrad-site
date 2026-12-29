@@ -1,6 +1,7 @@
 /**
  * Open Graph image (1200×630) for link previews, generated at build time from
- * the config. If site.logo is set, the logo is placed top left.
+ * the config. Without site.logo, the HydraSense drop sits beside the two-part
+ * wordmark (src/lib/brandMark.ts); with it, the logo is placed top left.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,6 +9,7 @@ import type { APIRoute } from 'astro';
 import sharp from 'sharp';
 import { site } from '../../site.config';
 import { plain } from '../lib/text';
+import { dropMark, splitWordmark } from '../lib/brandMark';
 
 const esc = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
@@ -28,6 +30,7 @@ function wrap(text: string, max: number): string[] {
 export const GET: APIRoute = async () => {
   const c = site.colors;
   const product = plain(site.productName);
+  const wordmark = splitWordmark(product);
   const tagline = wrap(plain(site.tagline), 44);
   const team = plain(site.teamName);
   // A stylised trace (decorative, not data).
@@ -37,7 +40,8 @@ export const GET: APIRoute = async () => {
   <g stroke="${c.rule}" stroke-width="1">${Array.from({ length: 11 }, (_, i) => `<line x1="${80 + i * 104}" y1="40" x2="${80 + i * 104}" y2="590"/>`).join('')}</g>
   <rect x="0" y="0" width="1200" height="10" fill="${c.accent}"/>
   <text x="80" y="${site.logo ? 160 : 110}" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="24" fill="${c.inkMuted}">${esc(`${site.competition} · ${site.category}`)}</text>
-  <text x="76" y="${site.logo ? 250 : 210}" font-family="Poppins, Helvetica, Arial, DejaVu Sans, sans-serif" font-weight="600" font-size="84" fill="${c.ink}">${esc(product)}</text>
+  ${site.logo ? '' : `<g transform="translate(60 118) scale(4.4)">${dropMark()}</g>`}
+  <text x="${site.logo ? 76 : 158}" y="${site.logo ? 250 : 210}" font-family="Nunito, Helvetica, Arial, DejaVu Sans, sans-serif" font-weight="800" font-size="84" fill="${c.ink}">${wordmark && !site.logo ? `${esc(wordmark[0])}<tspan font-weight="600" fill="${c.logoSense}">${esc(wordmark[1])}</tspan>` : esc(product)}</text>
   ${tagline.map((l, i) => `<text x="80" y="${(site.logo ? 310 : 275) + i * 46}" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="38" fill="${c.ink}">${esc(l)}</text>`).join('')}
   <path d="${trace}" fill="none" stroke="${c.accent}" stroke-width="4" stroke-linejoin="round"/>
   <text x="80" y="580" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22" fill="${c.inkMuted}">${esc(team)}</text>

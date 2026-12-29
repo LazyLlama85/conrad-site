@@ -16,7 +16,7 @@
   --ph: #fff0b3;
   --ph-ink: #5f4e00;
   --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --display: 'Poppins', var(--sans);
+  --display: 'Nunito', var(--sans);
 
   /* spacing (4 px base) */
   --s1: 4px;
@@ -203,12 +203,17 @@ h1 .tbd {
   gap: var(--s2);
   color: var(--ink);
   text-decoration: none;
-  font: 600 1.25rem/1 var(--display);
+  font: 800 1.375rem/1 var(--display);
   letter-spacing: -0.01em;
   flex: none;
 }
 .brand-mark {
-  color: var(--accent);
+  display: flex;
+}
+/* Two-part wordmark, as in the watch app: "Hydra" heavy in ink, "Sense" lighter in blue. */
+.wm-b {
+  font-weight: 600;
+  color: var(--logo-sense);
 }
 .brand-logo {
   height: 28px;
@@ -1798,7 +1803,7 @@ tbody th {
 }
 .foot-name {
   margin: 0 0 var(--s2);
-  font: 600 1.25rem/1.3 var(--display);
+  font: 800 1.375rem/1.3 var(--display);
   letter-spacing: -0.01em;
 }
 .foot-blurb {

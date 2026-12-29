@@ -1,12 +1,14 @@
 ---
-import '@fontsource/poppins/latin-600.css';
-import poppins600 from '@fontsource/poppins/files/poppins-latin-600-normal.woff2?url';
+import '@fontsource/nunito/latin-600.css';
+import '@fontsource/nunito/latin-800.css';
+import nunito800 from '@fontsource/nunito/files/nunito-latin-800-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/print.css';
 import { site } from '../../site.config';
 import { copy } from '../../content/site';
 import { r, plain, url } from '../lib/text';
 import { resolveBrand } from '../lib/media';
+import { dropMark, splitWordmark } from '../lib/brandMark';
 import { parseVideo } from '../lib/video';
 
 interface Props {
@@ -22,9 +24,10 @@ const desc = description ?? plain(copy.hero.explain[0]);
 const siteUrl = (Astro.site?.toString() ?? site.siteUrl).replace(/\/$/, '');
 const abs = (p: string) => siteUrl + url(p);
 const logo = resolveBrand(site.logo);
+const wordmark = splitWordmark(product);
 const video = parseVideo(site.videoUrl, site.captionLanguage);
 const c = site.colors;
-const themeVars = `--paper:${c.paper};--paper-deep:${c.paperDeep};--ink:${c.ink};--ink-muted:${c.inkMuted};--rule:${c.rule};--accent:${c.accent};--accent-soft:${c.accentSoft};--ph:${c.placeholder};--sans:${site.fonts.sans};--display:${site.fonts.display};`;
+const themeVars = `--paper:${c.paper};--paper-deep:${c.paperDeep};--ink:${c.ink};--ink-muted:${c.inkMuted};--rule:${c.rule};--accent:${c.accent};--accent-soft:${c.accentSoft};--ph:${c.placeholder};--logo-sense:${c.logoSense};--sans:${site.fonts.sans};--display:${site.fonts.display};`;
 const updated = new Date(`${site.lastUpdated}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // Active page: compare the first path segment after the deploy base.
 const here = Astro.url.pathname.replace(url('/'), '').split('/')[0];
@@ -40,7 +43,7 @@ const isHere = (href: string) => !href.includes('#') && href.split('/')[0] === h
     {site.noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content={c.paper} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
-    <link rel="preload" href={poppins600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={nunito800} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
@@ -60,11 +63,17 @@ const isHere = (href: string) => !href.includes('#') && href.split('/')[0] === h
               <img src={logo.src} alt="" width={logo.width} height={logo.height} class="brand-logo" />
             ) : (
               <span class="brand-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22"><rect width="24" height="24" rx="5" fill="currentColor" /><path d="M3 15h4l2-6 3 9 2.5-7 1.5 4H21" fill="none" stroke="var(--paper)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" /></svg>
+                <svg viewBox="4 1 16 22" width="20" height="28" set:html={dropMark()} />
               </span>
             )
           }
-          <span class="brand-name" set:html={r(site.productName)} />
+          {
+            wordmark ? (
+              <span class="brand-name"><span class="wm-a">{wordmark[0]}</span><span class="wm-b">{wordmark[1]}</span></span>
+            ) : (
+              <span class="brand-name" set:html={r(site.productName)} />
+            )
+          }
         </a>
         <nav class="site-nav" aria-label="Main">
           <ul>
@@ -84,7 +93,13 @@ const isHere = (href: string) => !href.includes('#') && href.split('/')[0] === h
     <footer class="site-foot">
       <div class="wrap foot-in">
         <div class="foot-brand">
-          <p class="foot-name" set:html={r(site.productName)} />
+          {
+            wordmark ? (
+              <p class="foot-name"><span class="wm-a">{wordmark[0]}</span><span class="wm-b">{wordmark[1]}</span></p>
+            ) : (
+              <p class="foot-name" set:html={r(site.productName)} />
+            )
+          }
           <p class="foot-blurb" set:html={r(copy.footerBlurb)} />
         </div>
         <nav class="foot-nav" aria-label="Footer">
