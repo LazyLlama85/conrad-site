@@ -190,7 +190,7 @@ export const copy = {
     kicker: 'The model',
     title: 'What it looks like inside a watch',
     lead: 'Our CAD renders, then the real prototype on our bench. Each caption says what that part does for the person wearing it.',
-    footprint: 'Module footprint: [SIZE: in mm from drawing sheet 2, e.g. "30 × 18 mm"]',
+    footprint: 'Module footprint: 30 × 18 mm sensor board (drawing sheet 2)',
     gallery: ['render-exploded', 'render-module', 'render-cross-section', 'render-back', 'render-finger-electrodes'],
     prototypeTitle: 'The bench prototype',
     prototype: ['prototype-breadboard', 'wiring-diagram'],

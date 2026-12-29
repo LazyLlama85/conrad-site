@@ -14,7 +14,7 @@
 | Technology spec cards | 0 |
 | The problem (Opportunity) | 4 |
 | How it works (Key Metrics) | 3 |
-| The model | 1 |
+| The model | 0 |
 | Testing & results (Validation) | 2 |
 | Safety | 0 |
 | Market | 5 |
@@ -23,7 +23,7 @@
 | Team | 13 |
 | Roadmap | 6 |
 | References to find or verify | 10 |
-| Media slots still empty | 22 |
+| Media slots still empty | 9 |
 | Data files not yet in `data/` | 2 |
 | Innovation Video link | missing |
 
@@ -78,13 +78,6 @@ _File: `content/site.ts → how`_
   `ip[1].text`
 - [ ] **IP**: e.g. "Provisional patent not filed yet. We keep the model weights and calibration data private." Be exact.  
   `ip[2].text`
-
-## The model
-
-_File: `content/site.ts → model`_
-
-- [ ] **SIZE**: in mm from drawing sheet 2, e.g. "30 × 18 mm"  
-  `footprint` · in: "Module footprint: …"
 
 ## Testing & results (Validation)
 
@@ -246,24 +239,11 @@ Numbers must match the Brief's reference list.
 
 ## Media (content/media.ts)
 
-22 slots still show a placeholder. The full brief for each is in MEDIA_SHOTLIST.md.
+9 slots still show a placeholder. The full brief for each is in MEDIA_SHOTLIST.md.
 
 - [ ] `hero-prototype` (Hero: the real prototype)
-- [ ] `video-poster` (Video poster frame)
 - [ ] `story-photo` (Story photo)
-- [ ] `diagram-current-paths` (Diagram: the two current paths)
-- [ ] `morning-check` (Morning Check in use)
-- [ ] `all-day` (All-day tracking in use)
-- [ ] `render-exploded` (Render: labelled exploded watch)
-- [ ] `render-module` (Render: module detail)
-- [ ] `render-cross-section` (Render: cross-section)
-- [ ] `render-back` (Render: back of the watch)
-- [ ] `render-finger-electrodes` (Render: finger electrodes on the case)
 - [ ] `prototype-breadboard` (Photo: breadboard prototype)
-- [ ] `wiring-diagram` (Breadboard wiring diagram)
-- [ ] `drawing-assembly` (Drawing sheet 1: assembly + BOM)
-- [ ] `drawing-dimensions` (Drawing sheet 2: dimensions)
-- [ ] `drawing-pcb` (Drawing sheet 3: circuit-board assembly)
 - [ ] `test-electrodes` (Photo: electrode placement)
 - [ ] `safety-setup` (Photo: supervised test session)
 - [ ] `team-photo` (Team photo)

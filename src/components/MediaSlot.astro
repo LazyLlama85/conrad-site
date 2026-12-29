@@ -48,6 +48,7 @@ const img = m.kind === 'image' || m.kind === 'chart' ? resolveImage(m.src) : nul
 const widths = img ? [480, 800, 1200, 1600, 2400].filter((w) => w < img.width).concat(img.width) : [];
 const poster = m.poster ? resolveImage(m.poster) : null;
 const fullHref = m.href ? publicHref(m.href) : img ? img.src : m.src ? publicHref(m.src) : '';
+const isPdf = /\.pdf($|\?)/i.test(fullHref);
 
 if (m.src && !m.alt && m.kind !== 'embed') {
   console.warn(`[media] "${m.id}" has a src but no alt text (content/media.ts).`);
@@ -68,18 +69,21 @@ const style = `aspect-ratio:${aspect[0]}/${aspect[1]}`;
       <div class="slot-frame" style={style}>
         <iframe src={m.src} title={m.alt || m.label} loading="lazy" allowfullscreen />
       </div>
+    ) : p.zoom ? (
+      // The link wraps the whole image; its hint sits under the frame so it never covers a label.
+      <a class="slot-zoom" href={fullHref} data-lightbox data-zoom-wide data-caption={m.caption} target="_blank" rel="noopener">
+        <div class="slot-frame" style={style}>
+          {img ? (
+            <Picture src={img} alt={m.alt} widths={widths} sizes={sizes} formats={['avif', 'webp']} loading={p.eager ? 'eager' : 'lazy'} fetchpriority={p.eager ? 'high' : undefined} />
+          ) : (
+            <img src={publicHref(m.src)} alt={m.alt} loading="lazy" decoding="async" />
+          )}
+        </div>
+        <span class="slot-zoom-hint" aria-hidden="true">{isPdf ? 'Open PDF ↗' : 'View full size'}</span>
+      </a>
     ) : (
       <div class="slot-frame" style={style}>
-        {p.zoom ? (
-          <a class="slot-zoom" href={fullHref} data-lightbox data-caption={m.caption} target="_blank" rel="noopener">
-            {img ? (
-              <Picture src={img} alt={m.alt} widths={widths} sizes={sizes} formats={['avif', 'webp']} loading={p.eager ? 'eager' : 'lazy'} fetchpriority={p.eager ? 'high' : undefined} />
-            ) : (
-              <img src={publicHref(m.src)} alt={m.alt} loading="lazy" decoding="async" />
-            )}
-            <span class="slot-zoom-hint" aria-hidden="true">Open full size ↗</span>
-          </a>
-        ) : img ? (
+        {img ? (
           <Picture src={img} alt={m.alt} widths={widths} sizes={sizes} formats={['avif', 'webp']} loading={p.eager ? 'eager' : 'lazy'} fetchpriority={p.eager ? 'high' : undefined} />
         ) : (
           <img src={publicHref(m.src)} alt={m.alt} loading={p.eager ? 'eager' : 'lazy'} decoding="async" />

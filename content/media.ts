@@ -67,9 +67,9 @@ export const media: MediaEntry[] = [
     width: 1920,
     shotNote:
       'A still frame from the video that shows the hardware, not a title card. Export at 1920×1080 from the edit. Only needed for Vimeo (YouTube supplies its own thumbnail).',
-    alt: '',
+    alt: '3D render of the HydraSense smartwatch coming apart into layers, with the sensor board and caseback lit in blue.',
     caption: '',
-    src: '',
+    src: 'video-poster.png',
   },
 
   // ── Problem ───────────────────────────────────────────────────────────────
@@ -97,9 +97,9 @@ export const media: MediaEntry[] = [
     width: 2000,
     shotNote:
       'Flat diagram on the paper background (#F6F4EF), ink lines, blue (#096F99) for the current path. Left: Morning Check, current from one hand to the other across the body. Right: All-day tracking, current between the four back electrodes at the wrist. Label sensors in IBM Plex Mono. Export SVG or PNG.',
-    alt: '',
+    alt: 'Two-panel diagram. Left: a person touching the watch on their left wrist with their right hand, with the current path running from the wrist up the arm, across the chest and down the other arm to the finger. Right: a side view of the wrist showing four electrodes on the back of the watch, with current lines curving through skin, fat and muscle between the outer pair and a voltmeter across the inner pair.',
     caption: 'Two ways to read body water. Hand to hand once a day for a baseline, and wrist only for all-day tracking.',
-    src: '',
+    src: 'diagram-current-paths.png',
   },
   {
     id: 'morning-check',
@@ -110,9 +110,9 @@ export const media: MediaEntry[] = [
     width: 1600,
     shotNote:
       'Close-up: index finger and thumb of the right hand touching the two finger electrodes on the watch (or the prototype electrodes) worn on the left wrist. Plain background, daylight.',
-    alt: '',
-    caption: '',
-    src: '',
+    alt: '3D render of the watch from the front with both side buttons highlighted in blue and a blue arc between them showing current running hand to hand through the body.',
+    caption: 'Touch both side buttons for about a minute: the current runs hand to hand for a daily baseline.',
+    src: 'morning-check.png',
   },
   {
     id: 'all-day',
@@ -123,11 +123,23 @@ export const media: MediaEntry[] = [
     width: 1600,
     shotNote:
       'Wrist with the prototype electrodes (or watch-form prototype) during light activity, e.g. tying a shoe or holding a bottle. Shows that it is worn, not held.',
-    alt: '',
-    caption: '',
-    src: '',
+    alt: '3D render of the back of the watch showing four electrodes in a line, with a blue current arc between the outer pair and a bracket showing the inner pair reading the voltage.',
+    caption: 'Four electrodes on the back: the outer pair sends a tiny current and the inner pair reads the voltage.',
+    src: 'all-day.png',
   },
 
+  {
+    id: 'diagram-system',
+    kind: 'image',
+    aspect: '16/9',
+    label: 'Diagram: from signals to a drink alert',
+    where: 'How it works, The model',
+    width: 2000,
+    shotNote: 'Flow diagram: four sensor chips feed the watch processor (baseline, clean, correct, estimate), which outputs a hydration score and drink alert.',
+    alt: 'Flow diagram. Four sensor chips (MAX30001G, MAX30102, TMP117, LIS3DH) feed the watch processor, which sets a Morning Check baseline, removes moments of movement, corrects for skin temperature, sweat and exercise, and estimates the change in body water from your own baseline, then shows a hydration score and a drink alert.',
+    caption: 'All of the processing runs on the watch\'s own processor, so the module needs no extra chip.',
+    src: 'diagram-system.png',
+  },
   // ── The model (CAD + prototype) ───────────────────────────────────────────
   {
     id: 'render-exploded',
@@ -137,10 +149,10 @@ export const media: MediaEntry[] = [
     where: 'The model (large, first image)',
     width: 2400,
     shotNote: 'Our labelled exploded smartwatch render. Export at 2400 px wide on a light background so labels stay readable.',
-    alt: '',
+    alt: 'Exploded 3D render of the smartwatch: cover glass, display, main board, battery and case in grey, and the HydraSense sensor board, spring contacts, seal and electrode caseback tinted blue, each labelled.',
     caption:
       'Exploded view with our module labelled. The model runs on the watch\'s own processor, so the module adds the bioimpedance chip and electrodes but no processor of its own.',
-    src: '',
+    src: 'render-exploded.png',
   },
   {
     id: 'render-module',
@@ -150,10 +162,10 @@ export const media: MediaEntry[] = [
     where: 'The model',
     width: 1600,
     shotNote: 'Our module detail render, 1600 px wide, light background.',
-    alt: '',
+    alt: '3D render of the HydraSense sensor board with the MAX30001G, LIS3DH, clock crystal, protection parts and board connector labelled.',
     caption:
       'Module detail. The bioimpedance chip and electrodes are the core. Heart-rate, motion and temperature sensors can be shared with the watch, which keeps the added cost low.',
-    src: '',
+    src: 'render-module.png',
   },
   {
     id: 'render-cross-section',
@@ -163,10 +175,10 @@ export const media: MediaEntry[] = [
     where: 'The model',
     width: 1600,
     shotNote: 'Our cross-section render, 1600 px wide. Make sure the back electrodes and skin side are visible.',
-    alt: '',
+    alt: 'Side-view diagram of the watch on the wrist showing skin, fat, tendons and muscle, and bone, with bioimpedance current lines from the electrodes, green heart-rate light and the temperature contact labelled.',
     caption:
       'Cross-section. It shows how the back electrodes reach the skin. Steady skin contact matters more than anything else for a clean wrist reading.',
-    src: '',
+    src: 'render-cross-section.png',
   },
   {
     id: 'render-back',
@@ -176,9 +188,9 @@ export const media: MediaEntry[] = [
     where: 'The model',
     width: 1400,
     shotNote: 'Our back-of-watch render, square crop, electrodes centered.',
-    alt: '',
+    alt: '3D render of the back of the watch with the four steel electrodes, two heart-rate windows and the temperature contact labelled.',
     caption: 'Back of the watch. Four steel electrodes take wrist readings all day, with no gel stickers.',
-    src: '',
+    src: 'render-back.png',
   },
   {
     id: 'render-finger-electrodes',
@@ -188,10 +200,10 @@ export const media: MediaEntry[] = [
     where: 'The model',
     width: 1400,
     shotNote: 'Crop from the CAD model showing the two finger electrodes on the watch case, square.',
-    alt: '',
+    alt: '3D render of the side of the watch case showing a side button highlighted in blue as a finger electrode, next to the crown.',
     caption:
       'Two finger electrodes on the case. Touch them with the other hand and the current runs hand to hand, so the Morning Check needs no extra device.',
-    src: '',
+    src: 'render-finger-electrodes.png',
   },
   {
     id: 'prototype-breadboard',
@@ -215,9 +227,9 @@ export const media: MediaEntry[] = [
     where: 'The model, prototype row',
     width: 2000,
     shotNote: 'Our breadboard wiring diagram (Fritzing or similar), exported at 2000 px wide on white.',
-    alt: '',
+    alt: 'Block wiring diagram of the bench prototype: ESP32 Feather V2 wired to the LIS3DH, TMP117, MAX30102 and Grove GSR sensors, and the MAX30001G kit with red and black leads to gel electrodes on each wrist, both connected to a laptop on battery.',
     caption: 'Wiring diagram for the bench prototype, so anyone can rebuild our test setup.',
-    src: '',
+    src: 'wiring-diagram.png',
   },
   {
     id: 'drawing-assembly',
@@ -227,9 +239,10 @@ export const media: MediaEntry[] = [
     where: 'The model, engineering drawings strip',
     width: 2400,
     shotNote: 'A3 sheet 1 (assembly + bill of materials). Export PNG at 2400 px wide for the thumbnail; put the PDF in public/media/ and set href.',
-    alt: '',
+    alt: 'A3 engineering drawing: isometric exploded view of the watch with 19 numbered balloons and a parts list table.',
     caption: 'Sheet 1. Assembly and bill of materials.',
-    src: '',
+    src: 'drawing-assembly.png',
+    href: '/media/drawing-assembly.pdf',
   },
   {
     id: 'drawing-dimensions',
@@ -239,9 +252,10 @@ export const media: MediaEntry[] = [
     where: 'The model, engineering drawings strip',
     width: 2400,
     shotNote: 'A3 sheet 2 (dimensions). PNG 2400 px wide + PDF in public/media/.',
-    alt: '',
+    alt: 'A3 engineering drawing: top, side and skin-side views of the watch with dimensions, including 38 by 44 mm case, 12.6 mm stack, 22.8 mm and 11.2 mm electrode spacing, and the 30 by 18 mm sensor board.',
     caption: 'Sheet 2. Dimensions.',
-    src: '',
+    src: 'drawing-dimensions.png',
+    href: '/media/drawing-dimensions.pdf',
   },
   {
     id: 'drawing-pcb',
@@ -251,9 +265,10 @@ export const media: MediaEntry[] = [
     where: 'The model, engineering drawings strip',
     width: 2400,
     shotNote: 'A3 sheet 3 (circuit-board assembly). PNG 2400 px wide + PDF in public/media/.',
-    alt: '',
+    alt: 'A3 engineering drawing of the sensor board: top and bottom views with reference designators, a parts table, a 4-layer stack-up and the protection circuit on each electrode line.',
     caption: 'Sheet 3. Circuit-board assembly.',
-    src: '',
+    src: 'drawing-pcb.png',
+    href: '/media/drawing-pcb.pdf',
   },
 
   // ── Testing ───────────────────────────────────────────────────────────────
