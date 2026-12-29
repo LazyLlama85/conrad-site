@@ -25,6 +25,7 @@
 export const copy = {
   /** Top navigation: one page each, plus the button on the right. */
   nav: [
+    { href: '/#app', label: 'App' },
     { href: 'technology/', label: 'Technology' },
     { href: 'validation/', label: 'Validation' },
     { href: 'business/', label: 'Business' },

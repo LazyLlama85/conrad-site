@@ -28,7 +28,7 @@ const themeVars = `--paper:${c.paper};--paper-deep:${c.paperDeep};--ink:${c.ink}
 const updated = new Date(`${site.lastUpdated}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 // Active page: compare the first path segment after the deploy base.
 const here = Astro.url.pathname.replace(url('/'), '').split('/')[0];
-const isHere = (href: string) => href.split('/')[0] === here;
+const isHere = (href: string) => !href.includes('#') && href.split('/')[0] === here;
 ---
 <!doctype html>
 <html lang="en" style={themeVars}>
