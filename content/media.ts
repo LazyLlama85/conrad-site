@@ -312,7 +312,7 @@ export const media: MediaEntry[] = [
     caption: '',
     src: '',
   },
-  { id: 'member-1', kind: 'image', aspect: '4/5', label: 'Member photo 1', where: 'Team, member card', width: 800, shotNote: 'Head-and-shoulders, plain wall, daylight, same framing for everyone. Or a hands-at-work photo if a teammate prefers not to show their face.', alt: '', caption: '', src: '' },
+  { id: 'member-1', kind: 'image', aspect: '4/5', label: 'Member photo 1', where: 'Team, member card', width: 800, shotNote: 'Head-and-shoulders, plain wall, daylight, same framing for everyone. Or a hands-at-work photo if a teammate prefers not to show their face.', alt: 'Jacob, head and shoulders, in a dark jacket and white shirt against a plain light wall.', caption: '', src: 'member-jacob.jpg' },
   { id: 'member-2', kind: 'image', aspect: '4/5', label: 'Member photo 2', where: 'Team, member card', width: 800, shotNote: 'Same framing as member-1.', alt: '', caption: '', src: '' },
   { id: 'member-3', kind: 'image', aspect: '4/5', label: 'Member photo 3', where: 'Team, member card', width: 800, shotNote: 'Same framing as member-1.', alt: '', caption: '', src: '' },
   { id: 'member-4', kind: 'image', aspect: '4/5', label: 'Member photo 4', where: 'Team, member card', width: 800, shotNote: 'Same framing as member-1.', alt: '', caption: '', src: '' },

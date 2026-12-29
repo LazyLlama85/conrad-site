@@ -2,7 +2,7 @@
 import SectionHead from '../SectionHead.astro';
 import MediaSlot from '../MediaSlot.astro';
 import { copy } from '../../../content/site';
-import { members, coach } from '../../../content/team';
+import { members, coach, showCoach } from '../../../content/team';
 import { site } from '../../../site.config';
 import { r, hasPlaceholder } from '../../lib/text';
 const t = copy.team;
@@ -40,12 +40,16 @@ const emailReady = !hasPlaceholder(site.contactEmail) && site.contactEmail.inclu
           </li>
         ))
       }
-      <li class="person person--coach">
-        <MediaSlot id={coach.photo} sizes="(min-width: 960px) 20vw, 45vw" showCaption={false} />
-        <h3 set:html={r(coach.name)} />
-        <p class="person-role mono">{coach.role}</p>
-        <p class="person-built" set:html={r(coach.note)} />
-      </li>
+      {
+        showCoach && (
+          <li class="person person--coach">
+            <MediaSlot id={coach.photo} sizes="(min-width: 960px) 20vw, 45vw" showCaption={false} />
+            <h3 set:html={r(coach.name)} />
+            <p class="person-role mono">{coach.role}</p>
+            <p class="person-built" set:html={r(coach.note)} />
+          </li>
+        )
+      }
     </ul>
 
     <p class="contact" id="contact">
