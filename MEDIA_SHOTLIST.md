@@ -10,7 +10,7 @@
 no faces of minors unless every parent agreed to public use, no logos we don't own.
 Video loops: silent, under 5 MB, 6-10 s. Renders and drawings: light background so labels read.
 
-Progress: **0 of 25** slots filled.
+Progress: **14 of 26** slots filled.
 
 ## Hero
 
@@ -22,7 +22,7 @@ Progress: **0 of 25** slots filled.
 
 | Done | Slot id | Where | Export size | What to shoot |
 |---|---|---|---|---|
-|   | `video-poster` | Innovation Video (shown before the video plays) | 1920×1080 (16/9) | A still frame from the video that shows the hardware, not a title card. Export at 1920×1080 from the edit. Only needed for Vimeo (YouTube supplies its own thumbnail). |
+| x | `video-poster` | Innovation Video (shown before the video plays) | 1920×1080 (16/9) | A still frame from the video that shows the hardware, not a title card. Export at 1920×1080 from the edit. Only needed for Vimeo (YouTube supplies its own thumbnail). |
 
 ## The problem
 
@@ -34,24 +34,25 @@ Progress: **0 of 25** slots filled.
 
 | Done | Slot id | Where | Export size | What to shoot |
 |---|---|---|---|---|
-|   | `diagram-current-paths` | How it works | 2000×1125 (16/9) | Flat diagram on the paper background (#F6F4EF), ink lines, blue (#096F99) for the current path. Left: Morning Check, current from one hand to the other across the body. Right: All-day tracking, current between the four back electrodes at the wrist. Label sensors in IBM Plex Mono. Export SVG or PNG. |
-|   | `morning-check` | How it works, Morning Check panel | 1600×1200 (4/3) | Close-up: index finger and thumb of the right hand touching the two finger electrodes on the watch (or the prototype electrodes) worn on the left wrist. Plain background, daylight. |
-|   | `all-day` | How it works, All-day tracking panel | 1600×1200 (4/3) | Wrist with the prototype electrodes (or watch-form prototype) during light activity, e.g. tying a shoe or holding a bottle. Shows that it is worn, not held. |
+| x | `diagram-current-paths` | How it works | 2000×1125 (16/9) | Flat diagram on the paper background (#F6F4EF), ink lines, blue (#096F99) for the current path. Left: Morning Check, current from one hand to the other across the body. Right: All-day tracking, current between the four back electrodes at the wrist. Label sensors in IBM Plex Mono. Export SVG or PNG. |
+| x | `morning-check` | How it works, Morning Check panel | 1600×1200 (4/3) | Close-up: index finger and thumb of the right hand touching the two finger electrodes on the watch (or the prototype electrodes) worn on the left wrist. Plain background, daylight. |
+| x | `all-day` | How it works, All-day tracking panel | 1600×1200 (4/3) | Wrist with the prototype electrodes (or watch-form prototype) during light activity, e.g. tying a shoe or holding a bottle. Shows that it is worn, not held. |
+| x | `diagram-system` | How it works, The model | 2000×1125 (16/9) | Flow diagram: four sensor chips feed the watch processor (baseline, clean, correct, estimate), which outputs a hydration score and drink alert. |
 
 ## The model
 
 | Done | Slot id | Where | Export size | What to shoot |
 |---|---|---|---|---|
-|   | `render-exploded` | The model (large, first image) | 2400×1350 (16/9) | Our labelled exploded smartwatch render. Export at 2400 px wide on a light background so labels stay readable. |
-|   | `render-module` | The model | 1600×1200 (4/3) | Our module detail render, 1600 px wide, light background. |
-|   | `render-cross-section` | The model | 1600×1200 (4/3) | Our cross-section render, 1600 px wide. Make sure the back electrodes and skin side are visible. |
-|   | `render-back` | The model | 1400×1400 (1/1) | Our back-of-watch render, square crop, electrodes centered. |
-|   | `render-finger-electrodes` | The model | 1400×1400 (1/1) | Crop from the CAD model showing the two finger electrodes on the watch case, square. |
+| x | `render-exploded` | The model (large, first image) | 2400×1350 (16/9) | Our labelled exploded smartwatch render. Export at 2400 px wide on a light background so labels stay readable. |
+| x | `render-module` | The model | 1600×1200 (4/3) | Our module detail render, 1600 px wide, light background. |
+| x | `render-cross-section` | The model | 1600×1200 (4/3) | Our cross-section render, 1600 px wide. Make sure the back electrodes and skin side are visible. |
+| x | `render-back` | The model | 1400×1400 (1/1) | Our back-of-watch render, square crop, electrodes centered. |
+| x | `render-finger-electrodes` | The model | 1400×1400 (1/1) | Crop from the CAD model showing the two finger electrodes on the watch case, square. |
 |   | `prototype-breadboard` | The model, prototype row | 1600×1200 (4/3) | Top-down photo of the whole breadboard: MAX30001G kit, ESP32 Feather V2, MAX30102, TMP117, LIS3DH, Grove GSR. Even light, no glare, label tape on each board if you can. |
-|   | `wiring-diagram` | The model, prototype row | 2000×1125 (16/9) | Our breadboard wiring diagram (Fritzing or similar), exported at 2000 px wide on white. |
-|   | `drawing-assembly` | The model, engineering drawings strip | 2400×1697 (420/297) | A3 sheet 1 (assembly + bill of materials). Export PNG at 2400 px wide for the thumbnail; put the PDF in public/media/ and set href. |
-|   | `drawing-dimensions` | The model, engineering drawings strip | 2400×1697 (420/297) | A3 sheet 2 (dimensions). PNG 2400 px wide + PDF in public/media/. |
-|   | `drawing-pcb` | The model, engineering drawings strip | 2400×1697 (420/297) | A3 sheet 3 (circuit-board assembly). PNG 2400 px wide + PDF in public/media/. |
+| x | `wiring-diagram` | The model, prototype row | 2000×1125 (16/9) | Our breadboard wiring diagram (Fritzing or similar), exported at 2000 px wide on white. |
+| x | `drawing-assembly` | The model, engineering drawings strip | 2400×1697 (420/297) | A3 sheet 1 (assembly + bill of materials). Export PNG at 2400 px wide for the thumbnail; put the PDF in public/media/ and set href. |
+| x | `drawing-dimensions` | The model, engineering drawings strip | 2400×1697 (420/297) | A3 sheet 2 (dimensions). PNG 2400 px wide + PDF in public/media/. |
+| x | `drawing-pcb` | The model, engineering drawings strip | 2400×1697 (420/297) | A3 sheet 3 (circuit-board assembly). PNG 2400 px wide + PDF in public/media/. |
 
 ## Testing & results
 
