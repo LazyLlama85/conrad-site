@@ -61,16 +61,20 @@ export const site = {
     accent: '#0F5F5A', // the signal color: links, our row, chart lead line
     accentSoft: '#DCEAE7', // tint of the accent for highlights
     placeholder: '#FFF0B3', // highlighter for unfinished content
+    // Logo, from the watch app's design (Stitch). Only used by the logo (src/lib/brandMark.ts).
+    logoTop: '#12B5E5', // drop, upper half
+    logoBottom: '#0C92C4', // drop, lower half
+    logoSense: '#0B7FAE', // "Sense" in the wordmark: the app's blue, darkened to pass AA on white (4.5:1)
   },
 
   // ── Fonts ────────────────────────────────────────────────────────────────
   // Like most product sites (WiFind included), text uses each device's own UI font:
   // San Francisco on Apple, Segoe UI on Windows, Roboto on Android. Nothing to download.
-  // Only the wordmark uses a web font, Poppins, self-hosted from @fontsource
+  // Only the wordmark uses a web font, Nunito (as in the watch app's logo), self-hosted from @fontsource
   // (see src/layouts/Base.astro). To switch it, install the package and change both places.
   fonts: {
     sans: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-    display: "'Poppins', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    display: "'Nunito', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   },
 
 };

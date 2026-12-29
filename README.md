@@ -48,7 +48,7 @@ and its checks fail if draft notes ever reach the public HTML.
 
 | You want to… | Edit this | Notes |
 |---|---|---|
-| Change the team name, product name, tagline or logo | `site.config.ts` | Used everywhere through `{{TEAM_NAME}}`, `{{PRODUCT_NAME}}`, `{{TAGLINE}}`. Logo file goes in `src/assets/brand/`. |
+| Change the team name, product name, tagline or logo | `site.config.ts` | Used everywhere through `{{TEAM_NAME}}`, `{{PRODUCT_NAME}}`, `{{TAGLINE}}`. The HydraSense logo (header, footer, tab icon, link preview) is drawn in `src/lib/brandMark.ts`, colors `logoTop`/`logoBottom`/`logoSense`. To use an image file instead, put it in `src/assets/brand/` and set `logo`. |
 | Add the video | `site.config.ts` → `videoUrl` | YouTube or Vimeo link, unlisted is fine. Upload captions on YouTube/Vimeo; the player opens with captions on. |
 | Hide from or show to search engines | `site.config.ts` → `noindex` | `true` adds `<meta name="robots" content="noindex">` and a robots.txt that disallows crawling. |
 | Change colors or fonts | `site.config.ts` → `colors`, `fonts` | One accent color. Keep text at 4.5:1 contrast on the paper color. |
@@ -177,8 +177,8 @@ one screen (headline, video, three pillars, the facts so far beside one real cha
 technology, the test data, the business and the team. White pages with light grey panels, ink
 text, one teal accent, a dark band for the problem. Like most product sites, text uses each
 device's own UI font (San Francisco on Apple, Segoe UI on Windows, Roboto on Android), bold
-headings, sentence case labels and no monospace or all-caps type. Only the HydraSense wordmark
-uses a web font, Poppins. Charts are drawn from the raw CSVs at build time, with axis labels and a
+headings, sentence case labels and no monospace or all-caps type. The logo matches the watch app:
+a blue drop split by a pulse line, and "Hydra" + "Sense" in Nunito, the only web font. Charts are drawn from the raw CSVs at build time, with axis labels and a
 source line. There's no animation beyond hover states, and a print stylesheet so a judge can
 print any page cleanly.
 
