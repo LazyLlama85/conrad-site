@@ -96,7 +96,7 @@ export const media: MediaEntry[] = [
     where: 'How it works',
     width: 2000,
     shotNote:
-      'Flat diagram on the paper background (#F6F4EF), ink lines, teal (#0F5F5A) for the current path. Left: Morning Check, current from one hand to the other across the body. Right: All-day tracking, current between the four back electrodes at the wrist. Label sensors in IBM Plex Mono. Export SVG or PNG.',
+      'Flat diagram on the paper background (#F6F4EF), ink lines, blue (#096F99) for the current path. Left: Morning Check, current from one hand to the other across the body. Right: All-day tracking, current between the four back electrodes at the wrist. Label sensors in IBM Plex Mono. Export SVG or PNG.',
     alt: '',
     caption: 'Two ways to read body water. Hand to hand once a day for a baseline, and wrist only for all-day tracking.',
     src: '',

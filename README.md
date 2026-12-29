@@ -175,7 +175,7 @@ Placeholders are warnings, not errors, so the site builds while we fill it in.
 A product site in a few short pages, like a hardware company's: a home page that pitches in
 one screen (headline, video, three pillars, the facts so far beside one real chart of our repeat runs), then one page each for the
 technology, the test data, the business and the team. White pages with light grey panels, ink
-text, one teal accent, a dark band for the problem. Like most product sites, text uses each
+text, one blue accent taken from the logo, a dark band for the problem. Like most product sites, text uses each
 device's own UI font (San Francisco on Apple, Segoe UI on Windows, Roboto on Android), bold
 headings, sentence case labels and no monospace or all-caps type. The logo matches the watch app:
 a blue drop split by a pulse line, and "Hydra" + "Sense" in Nunito, the only web font. Charts are drawn from the raw CSVs at build time, with axis labels and a

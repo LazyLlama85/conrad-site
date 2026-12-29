@@ -51,15 +51,15 @@ export const site = {
   category: 'Health & Nutrition',
 
   // ── Brand colors ─────────────────────────────────────────────────────────
-  // One accent only. Check contrast (4.5:1 on paper) if you change it.
+  // One accent only, the logo's blue. Check contrast (4.5:1 on paper and panels) if you change it.
   colors: {
     paper: '#FFFFFF', // page background
-    paperDeep: '#F3F5F5', // panels, cards, table stripes
+    paperDeep: '#F2F5F7', // panels, cards, table stripes (a cool grey, to sit with the blue)
     ink: '#14191C', // text
-    inkMuted: '#4E585E', // secondary text (7:1 on white, 6.6:1 on panels)
-    rule: '#E1E6E7', // hairlines
-    accent: '#0F5F5A', // the signal color: links, our row, chart lead line
-    accentSoft: '#DCEAE7', // tint of the accent for highlights
+    inkMuted: '#4E585E', // secondary text (7:1 on white, 6.7:1 on panels)
+    rule: '#E0E6EA', // hairlines
+    accent: '#096F99', // the signal color: links, buttons, our row, chart lead line. The logo's blue, deepened for text (5.6:1 on white, 5.1:1 on panels)
+    accentSoft: '#E0F2FA', // tint of the accent for highlights (accent text on it: 4.9:1)
     placeholder: '#FFF0B3', // highlighter for unfinished content
     // Logo, from the watch app's design (Stitch). Only used by the logo (src/lib/brandMark.ts).
     logoTop: '#12B5E5', // drop, upper half
