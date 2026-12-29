@@ -24,12 +24,14 @@ const h = copy.how;
       }
     </div>
 
-    <MediaSlot id="diagram-current-paths" fit="contain" class="diagram" />
+    <MediaSlot id="diagram-current-paths" fit="contain" class="diagram" zoom />
 
     <div class="model-note">
       <h3>{h.model.title}</h3>
       <p set:html={r(h.model.text)} />
     </div>
+
+    <MediaSlot id="diagram-system" fit="contain" class="diagram" zoom />
 
     <h3 class="sub">{h.sensorsTitle}</h3>
     <div class="table-wrap">

@@ -163,6 +163,7 @@ const isHere = (href: string) => !href.includes('#') && href.split('/')[0] === h
             d.querySelector('img')!.src = a.href;
             d.querySelector('img')!.alt = a.querySelector('img')?.alt ?? '';
             d.querySelector('.lightbox-cap')!.textContent = a.dataset.caption ?? '';
+            d.classList.toggle('lightbox--wide', a.hasAttribute('data-zoom-wide')); // diagrams: readable size on small screens
             d.showModal();
           });
         });
